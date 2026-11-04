@@ -2,7 +2,7 @@
 
 A web platform that builds a personalized, prerequisite-correct learning roadmap for any goal (for example "Data Science") and explains every recommendation. It combines a **knowledge graph**, **DAG-based prerequisite ordering**, **retrieval-augmented generation (RAG)** and an **explainable-AI (XAI)** layer, so the curriculum stays grounded in real course data instead of LLM guesses.
 
-Published as *"Personalized AI Powered Learning Path Generator"* by Parth Jadhav and Vanitha M (VIT Vellore), IET SET conference. The paper is in [`docs/paper_IET_SET.pdf`](docs/paper_IET_SET.pdf).
+Research paper: *"Personalized AI Powered Learning Path Generator"* by Parth Jadhav and Vanitha M (VIT Vellore), prepared for the IET SET conference. The paper is in [`docs/paper_IET_SET.pdf`](docs/paper_IET_SET.pdf).
 
 ![System architecture](docs/images/system_architecture.png)
 
