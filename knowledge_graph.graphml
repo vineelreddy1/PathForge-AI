@@ -1,0 +1,221 @@
+<?xml version='1.0' encoding='utf-8'?>
+<graphml xmlns="http://graphml.graphdrawing.org/xmlns" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://graphml.graphdrawing.org/xmlns http://graphml.graphdrawing.org/xmlns/1.0/graphml.xsd"><key id="d2" for="edge" attr.name="relation" attr.type="string"/>
+<key id="d1" for="node" attr.name="code" attr.type="string"/>
+<key id="d0" for="node" attr.name="type" attr.type="string"/>
+<graph edgedefault="directed"><node id="Introduction to Machine Learning">
+  <data key="d0">concept</data>
+  <data key="d1">CLMML00</data>
+</node>
+<node id="Machine Learning Crash Course (Foundation)">
+  <data key="d0">concept</data>
+  <data key="d1">CLMML01</data>
+</node>
+<node id="Problem Framing (ML related)">
+  <data key="d0">concept</data>
+  <data key="d1">CLMML02</data>
+</node>
+<node id="Data Preparation and Feature Engineering in ML">
+  <data key="d0">concept</data>
+  <data key="d1">CLMML03</data>
+</node>
+<node id="Testing and Debugging">
+  <data key="d0">concept</data>
+  <data key="d1">CLMML04</data>
+</node>
+<node id="Decision Forests">
+  <data key="d0">concept</data>
+  <data key="d1">CLMML05</data>
+</node>
+<node id="Recommendation Systems">
+  <data key="d0">concept</data>
+  <data key="d1">CLMML06</data>
+</node>
+<node id="Clustering">
+  <data key="d0">concept</data>
+  <data key="d1">CLMML07</data>
+</node>
+<node id="Generative Adversarial Networks">
+  <data key="d0">concept</data>
+  <data key="d1">CLMML08</data>
+</node>
+<node id="Image Classification">
+  <data key="d0">concept</data>
+  <data key="d1">CLMML09</data>
+</node>
+<node id="ML Engineer / Data Scientist Google Cloud Learning Path">
+  <data key="d0">concept</data>
+  <data key="d1">CLMML10</data>
+</node>
+<node id="Fast.ai">
+  <data key="d0">course</data>
+  <data key="d1">CLMF001</data>
+</node>
+<node id="AI Ethics Resources">
+  <data key="d0">course</data>
+  <data key="d1">CLMAIE1</data>
+</node>
+<node id="Machine Learning Engineer Learning Path">
+  <data key="d0">concept</data>
+  <data key="d1">CLMML11</data>
+</node>
+<node id="Machine Learning Advance Courses">
+  <data key="d0">course</data>
+  <data key="d1">CLMML12</data>
+</node>
+<node id="Kaggle:Courses">
+  <data key="d0">course</data>
+  <data key="d1">CLMK001</data>
+</node>
+<node id="Data Engineer - Preparing for the Google Cloud Professional Data Engineer Exam">
+  <data key="d0">concept</data>
+  <data key="d1">CLMG001</data>
+</node>
+<node id="Data Engineer - Google Cloud Big Data and Machine Learning Fundamentals">
+  <data key="d0">concept</data>
+  <data key="d1">CLMG002</data>
+</node>
+<node id="Data Engineer - Modernizing Data Lakes and Data Warehouses with Google Cloud">
+  <data key="d0">concept</data>
+  <data key="d1">CLMG003</data>
+</node>
+<node id="Data Engineer - Building Batch Data Pipelines on Google Cloud">
+  <data key="d0">concept</data>
+  <data key="d1">CLMG004</data>
+</node>
+<node id="Data Engineer - Building Resilient Streaming Analytics Systems on Google Cloud">
+  <data key="d0">concept</data>
+  <data key="d1">CLMG005</data>
+</node>
+<node id="Data Engineer - Smart Analytics, Machine Learning, and AI on Google Cloud">
+  <data key="d0">concept</data>
+  <data key="d1">CLMG006</data>
+</node>
+<node id="Data Engineer - Serverless Data Processing with Dataflow: Foundations">
+  <data key="d0">concept</data>
+  <data key="d1">CLMG007</data>
+</node>
+<node id="Data Engineer - Serverless Data Processing with Dataflow: Develop Pipelines">
+  <data key="d0">concept</data>
+  <data key="d1">CLMG008</data>
+</node>
+<node id="Data Engineer - Serverless Data Processing with Dataflow: Operations">
+  <data key="d0">concept</data>
+  <data key="d1">CLMG009</data>
+</node>
+<node id="Data Engineer - Lab: A Tour of Google Cloud Hands-on Labs">
+  <data key="d0">concept</data>
+  <data key="d1">CLMG010</data>
+</node>
+<node id="Data Engineer - Lab: Engineer Data in Google Cloud">
+  <data key="d0">concept</data>
+  <data key="d1">CLMG011</data>
+</node>
+<node id="Data Engineer - Quest: Perform Foundational Data, ML, and AI Tasks in Google Cloud">
+  <data key="d0">concept</data>
+  <data key="d1">CLMG012</data>
+</node>
+<node id="Data Engineer - Quest: Build and Optimize Data Warehouses with BigQuery">
+  <data key="d0">concept</data>
+  <data key="d1">CLMG013</data>
+</node>
+<node id="Data Engineer - Quest: Engineer Data in Google Cloud">
+  <data key="d0">concept</data>
+  <data key="d1">CLMG014</data>
+</node>
+<node id="Data Engineer - Quest: Data Engineer">
+  <data key="d0">course</data>
+  <data key="d1">CLMG015</data>
+</node>
+<node id="Introduction to Generative AI Learning Path">
+  <data key="d0">concept</data>
+  <data key="d1">CLMGA01</data>
+</node>
+<node id="Generative AI for Developers Learning Path">
+  <data key="d0">course</data>
+  <data key="d1">CLMGA02</data>
+</node>
+<edge source="Introduction to Machine Learning" target="Machine Learning Crash Course (Foundation)">
+  <data key="d2">prerequisite</data>
+</edge>
+<edge source="Introduction to Machine Learning" target="Fast.ai">
+  <data key="d2">prerequisite</data>
+</edge>
+<edge source="Machine Learning Crash Course (Foundation)" target="Problem Framing (ML related)">
+  <data key="d2">prerequisite</data>
+</edge>
+<edge source="Problem Framing (ML related)" target="Data Preparation and Feature Engineering in ML">
+  <data key="d2">prerequisite</data>
+</edge>
+<edge source="Data Preparation and Feature Engineering in ML" target="Testing and Debugging">
+  <data key="d2">prerequisite</data>
+</edge>
+<edge source="Testing and Debugging" target="Decision Forests">
+  <data key="d2">prerequisite</data>
+</edge>
+<edge source="Decision Forests" target="Recommendation Systems">
+  <data key="d2">prerequisite</data>
+</edge>
+<edge source="Recommendation Systems" target="Clustering">
+  <data key="d2">prerequisite</data>
+</edge>
+<edge source="Clustering" target="Generative Adversarial Networks">
+  <data key="d2">prerequisite</data>
+</edge>
+<edge source="Generative Adversarial Networks" target="Image Classification">
+  <data key="d2">prerequisite</data>
+</edge>
+<edge source="Image Classification" target="ML Engineer / Data Scientist Google Cloud Learning Path">
+  <data key="d2">prerequisite</data>
+</edge>
+<edge source="ML Engineer / Data Scientist Google Cloud Learning Path" target="Machine Learning Engineer Learning Path">
+  <data key="d2">prerequisite</data>
+</edge>
+<edge source="Machine Learning Engineer Learning Path" target="Machine Learning Advance Courses">
+  <data key="d2">prerequisite</data>
+</edge>
+<edge source="Data Engineer - Preparing for the Google Cloud Professional Data Engineer Exam" target="Data Engineer - Google Cloud Big Data and Machine Learning Fundamentals">
+  <data key="d2">prerequisite</data>
+</edge>
+<edge source="Data Engineer - Google Cloud Big Data and Machine Learning Fundamentals" target="Data Engineer - Modernizing Data Lakes and Data Warehouses with Google Cloud">
+  <data key="d2">prerequisite</data>
+</edge>
+<edge source="Data Engineer - Modernizing Data Lakes and Data Warehouses with Google Cloud" target="Data Engineer - Building Batch Data Pipelines on Google Cloud">
+  <data key="d2">prerequisite</data>
+</edge>
+<edge source="Data Engineer - Building Batch Data Pipelines on Google Cloud" target="Data Engineer - Building Resilient Streaming Analytics Systems on Google Cloud">
+  <data key="d2">prerequisite</data>
+</edge>
+<edge source="Data Engineer - Building Resilient Streaming Analytics Systems on Google Cloud" target="Data Engineer - Smart Analytics, Machine Learning, and AI on Google Cloud">
+  <data key="d2">prerequisite</data>
+</edge>
+<edge source="Data Engineer - Smart Analytics, Machine Learning, and AI on Google Cloud" target="Data Engineer - Serverless Data Processing with Dataflow: Foundations">
+  <data key="d2">prerequisite</data>
+</edge>
+<edge source="Data Engineer - Serverless Data Processing with Dataflow: Foundations" target="Data Engineer - Serverless Data Processing with Dataflow: Develop Pipelines">
+  <data key="d2">prerequisite</data>
+</edge>
+<edge source="Data Engineer - Serverless Data Processing with Dataflow: Develop Pipelines" target="Data Engineer - Serverless Data Processing with Dataflow: Operations">
+  <data key="d2">prerequisite</data>
+</edge>
+<edge source="Data Engineer - Serverless Data Processing with Dataflow: Operations" target="Data Engineer - Lab: A Tour of Google Cloud Hands-on Labs">
+  <data key="d2">prerequisite</data>
+</edge>
+<edge source="Data Engineer - Lab: A Tour of Google Cloud Hands-on Labs" target="Data Engineer - Lab: Engineer Data in Google Cloud">
+  <data key="d2">prerequisite</data>
+</edge>
+<edge source="Data Engineer - Lab: Engineer Data in Google Cloud" target="Data Engineer - Quest: Perform Foundational Data, ML, and AI Tasks in Google Cloud">
+  <data key="d2">prerequisite</data>
+</edge>
+<edge source="Data Engineer - Quest: Perform Foundational Data, ML, and AI Tasks in Google Cloud" target="Data Engineer - Quest: Build and Optimize Data Warehouses with BigQuery">
+  <data key="d2">prerequisite</data>
+</edge>
+<edge source="Data Engineer - Quest: Build and Optimize Data Warehouses with BigQuery" target="Data Engineer - Quest: Engineer Data in Google Cloud">
+  <data key="d2">prerequisite</data>
+</edge>
+<edge source="Data Engineer - Quest: Engineer Data in Google Cloud" target="Data Engineer - Quest: Data Engineer">
+  <data key="d2">prerequisite</data>
+</edge>
+<edge source="Introduction to Generative AI Learning Path" target="Generative AI for Developers Learning Path">
+  <data key="d2">prerequisite</data>
+</edge>
+</graph></graphml>

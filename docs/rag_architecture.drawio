@@ -1,0 +1,117 @@
+<mxfile host="app.diagrams.net" agent="Antigravity RAG Generator">
+  <diagram id="rag-architecture-diagram" name="RAG Architecture">
+    <mxGraphModel dx="1585" dy="865" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1500" pageHeight="880" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="hdr" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#0f172a;strokeColor=#38bdf8;shadow=1;strokeWidth=1.5;align=center;verticalAlign=middle;" value="&lt;b style=&quot;font-size: 16px; color: rgb(255, 255, 255);&quot;&gt;RAG ARCHITECTURE&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size: 12px; color: rgb(148, 163, 184);&quot;&gt;Verified Educator Textbook Ingestion &amp;amp; Learner Retrieval-Augmented Generation Pipeline&lt;/span&gt;" vertex="1">
+          <mxGeometry height="60" width="1420" x="40" y="20" as="geometry" />
+        </mxCell>
+        <mxCell id="lane_ingest" parent="1" style="swimlane;whiteSpace=wrap;html=1;fillColor=#062e24;strokeColor=#10b981;strokeWidth=2;startSize=36;rounded=1;arcSize=3;fontColor=#ffffff;horizontal=1;align=center;" value="&lt;b style=&quot;font-size:13px; color:#ffffff;&quot;&gt;DOCUMENT INGESTION PIPELINE (EDUCATOR)&lt;/b&gt;" vertex="1">
+          <mxGeometry height="740" width="410" x="40" y="100" as="geometry" />
+        </mxCell>
+        <mxCell id="node_upload" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#064e3b;strokeColor=#34d399;strokeWidth=1.5;align=center;" value="&lt;b style=&quot;color:#ffffff;font-size:13px;&quot;&gt;Upload Curriculum Textbook&lt;/b&gt;&lt;br/&gt;&lt;span style=&quot;font-size:11px;color:#a7f3d0;&quot;&gt;/api/upload_textbook (PDF Format)&lt;/span&gt;" vertex="1">
+          <mxGeometry height="65" width="330" x="80" y="165" as="geometry" />
+        </mxCell>
+        <mxCell id="node_extract" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#064e3b;strokeColor=#34d399;strokeWidth=1.5;align=center;" value="&lt;b style=&quot;color:#ffffff;font-size:13px;&quot;&gt;Extract Text&lt;/b&gt;&lt;br/&gt;&lt;span style=&quot;font-size:11px;color:#a7f3d0;&quot;&gt;pypdf (PdfReader)&lt;/span&gt;" vertex="1">
+          <mxGeometry height="65" width="330" x="80" y="275" as="geometry" />
+        </mxCell>
+        <mxCell id="node_chunk" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#064e3b;strokeColor=#34d399;strokeWidth=1.5;align=center;" value="&lt;b style=&quot;color:#ffffff;font-size:13px;&quot;&gt;Chunk Text&lt;/b&gt;&lt;br/&gt;&lt;span style=&quot;font-size:11px;color:#a7f3d0;&quot;&gt;Sliding Window Chunking&lt;/span&gt;" vertex="1">
+          <mxGeometry height="65" width="330" x="80" y="385" as="geometry" />
+        </mxCell>
+        <mxCell id="lane_store" parent="1" style="swimlane;whiteSpace=wrap;html=1;fillColor=#1e1548;strokeColor=#818cf8;strokeWidth=2;startSize=36;rounded=1;arcSize=3;fontColor=#ffffff;horizontal=1;align=center;" value="&lt;b style=&quot;font-size:13px; color:#ffffff;&quot;&gt;VECTOR STORE &amp; EMBEDDINGS&lt;/b&gt;" vertex="1">
+          <mxGeometry height="740" width="410" x="490" y="100" as="geometry" />
+        </mxCell>
+        <mxCell id="node_embed" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#2e1065;strokeColor=#a855f7;strokeWidth=1.5;align=center;" value="&lt;b style=&quot;color:#ffffff;font-size:13px;&quot;&gt;Embed Chunks&lt;/b&gt;&lt;br/&gt;&lt;span style=&quot;font-size:11px;color:#d8b4fe;&quot;&gt;SentenceTransformer (all-MiniLM-L6-v2)&lt;/span&gt;" vertex="1">
+          <mxGeometry height="65" width="330" x="530" y="385" as="geometry" />
+        </mxCell>
+        <mxCell id="node_chroma" parent="1" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=14;fillColor=#1e1b4b;strokeColor=#818cf8;strokeWidth=2;align=center;" value="&lt;b style=&quot;color:#ffffff;font-size:13px;&quot;&gt;ChromaDB Vector Store&lt;/b&gt;&lt;br/&gt;&lt;span style=&quot;font-size:11px;color:#c7d2fe;&quot;&gt;Persistent Vector Database&lt;br/&gt;Collection: course_descriptions&lt;br/&gt;Filter Metadata: type = &#39;textbook&#39;&lt;/span&gt;" vertex="1">
+          <mxGeometry height="110" width="330" x="530" y="500" as="geometry" />
+        </mxCell>
+        <mxCell id="lane_query" parent="1" style="swimlane;whiteSpace=wrap;html=1;fillColor=#0c2340;strokeColor=#38bdf8;strokeWidth=2;startSize=36;rounded=1;arcSize=3;fontColor=#ffffff;horizontal=1;align=center;" value="&lt;b style=&quot;font-size:13px; color:#ffffff;&quot;&gt;RETRIEVAL &amp; GENERATION PIPELINE (STUDENT)&lt;/b&gt;" vertex="1">
+          <mxGeometry height="740" width="520" x="940" y="100" as="geometry" />
+        </mxCell>
+        <mxCell id="node_ask" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#075985;strokeColor=#38bdf8;strokeWidth=1.5;align=center;" value="&lt;b style=&quot;color:#ffffff;font-size:13px;&quot;&gt;Ask Curriculum Question&lt;/b&gt;&lt;br/&gt;&lt;span style=&quot;font-size:11px;color:#bae6fd;&quot;&gt;/api/chat&lt;/span&gt;" vertex="1">
+          <mxGeometry height="60" width="440" x="980" y="165" as="geometry" />
+        </mxCell>
+        <mxCell id="node_cache" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#451a03;strokeColor=#f59e0b;strokeWidth=1.5;align=center;" value="&lt;b style=&quot;color:#ffffff;font-size:13px;&quot;&gt;Chat Response Cache Check&lt;/b&gt;&lt;br/&gt;&lt;span style=&quot;font-size:11px;color:#fed7aa;&quot;&gt;MySQL ChatResponseCache (MD5 Query Hash)&lt;/span&gt;" vertex="1">
+          <mxGeometry height="65" width="440" x="980" y="275" as="geometry" />
+        </mxCell>
+        <mxCell id="node_retrieve" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#1e1b4b;strokeColor=#818cf8;strokeWidth=1.8;align=center;" value="&lt;b style=&quot;color:#ffffff;font-size:13px;&quot;&gt;Retrieve Top Chunks&lt;/b&gt;&lt;br/&gt;&lt;span style=&quot;font-size:11px;color:#c7d2fe;&quot;&gt;Cosine Similarity Query (where type = &#39;textbook&#39;)&lt;/span&gt;" vertex="1">
+          <mxGeometry height="65" width="440" x="980" y="385" as="geometry" />
+        </mxCell>
+        <mxCell id="node_prompt" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#075985;strokeColor=#38bdf8;strokeWidth=1.5;align=center;" value="&lt;b style=&quot;color:#ffffff;font-size:13px;&quot;&gt;Context &amp; Strict Grounding Prompt&lt;/b&gt;&lt;br/&gt;&lt;span style=&quot;font-size:11px;color:#bae6fd;&quot;&gt;Assembles Retrieved Chunks + Question + Anti-Hallucination Rules&lt;/span&gt;" vertex="1">
+          <mxGeometry height="65" width="440" x="980" y="500" as="geometry" />
+        </mxCell>
+        <mxCell id="node_llm" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#581c87;strokeColor=#c084fc;strokeWidth=1.5;align=center;" value="&lt;b style=&quot;color:#ffffff;font-size:13px;&quot;&gt;LLM Generation&lt;/b&gt;&lt;br/&gt;&lt;span style=&quot;font-size:11px;color:#f0abfc;&quot;&gt;Google Gemini&lt;/span&gt;" vertex="1">
+          <mxGeometry height="65" width="440" x="980" y="615" as="geometry" />
+        </mxCell>
+        <mxCell id="node_answer" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;fillColor=#065f46;strokeColor=#34d399;strokeWidth=2.2;shadow=1;align=center;" value="&lt;b style=&quot;color:#ffffff;font-size:13px;&quot;&gt;✓ Grounded Academic Answer&lt;/b&gt;&lt;br/&gt;&lt;span style=&quot;font-size:11px;color:#a7f3d0;&quot;&gt;Verified Textbook Response / Curriculum Fallback&lt;/span&gt;" vertex="1">
+          <mxGeometry height="70" width="440" x="980" y="730" as="geometry" />
+        </mxCell>
+        <mxCell id="edge_ingest_1" edge="1" parent="1" source="node_upload" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#34d399;strokeWidth=1.8;" target="node_extract">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge_ingest_2" edge="1" parent="1" source="node_extract" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#34d399;strokeWidth=1.8;" target="node_chunk">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge_chunk_to_embed" edge="1" parent="1" source="node_chunk" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#34d399;strokeWidth=2;" target="node_embed">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge_embed_to_chroma" edge="1" parent="1" source="node_embed" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#a855f7;strokeWidth=2;" target="node_chroma">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge_query_1" edge="1" parent="1" source="node_ask" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#38bdf8;strokeWidth=1.8;" target="node_cache">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge_cache_miss" edge="1" parent="1" source="node_cache" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#f59e0b;strokeWidth=1.8;fontSize=10;fontColor=#fcd34d;fontStyle=1;" target="node_retrieve">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint y="-2" as="offset" />
+          </mxGeometry>
+          <mxPoint as="targetPoint" />
+        </mxCell>
+        <mxCell id="edge_cache_hit" edge="1" parent="1" source="node_cache" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#10b981;strokeWidth=1.8;fontSize=10;fontColor=#6ee7b7;fontStyle=1;exitX=1;exitY=0.5;entryX=1;entryY=0.5;" target="node_answer">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1445" y="308" />
+              <mxPoint x="1445" y="765" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge_query_chroma" edge="1" parent="1" source="node_retrieve" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#818cf8;strokeWidth=1.8;dashed=1;exitX=0;exitY=0.35;entryX=1;entryY=0.35;" target="node_chroma">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="920" y="408" />
+              <mxPoint x="920" y="539" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge_chroma_results" edge="1" parent="1" source="node_chroma" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#a855f7;strokeWidth=1.8;exitX=1;exitY=0.7;entryX=0;entryY=0.7;" target="node_retrieve">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="900" y="577" />
+              <mxPoint x="900" y="431" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge_retrieve_to_prompt" edge="1" parent="1" source="node_retrieve" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#38bdf8;strokeWidth=1.8;" target="node_prompt">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge_prompt_to_llm" edge="1" parent="1" source="node_prompt" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#c084fc;strokeWidth=1.8;" target="node_llm">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge_llm_to_answer" edge="1" parent="1" source="node_llm" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#34d399;strokeWidth=2;" target="node_answer">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge_save_cache" edge="1" parent="1" source="node_llm" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#f59e0b;strokeWidth=1.2;dashed=1;exitX=0;exitY=0.5;entryX=0;entryY=0.5;" target="node_cache">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="960" y="648" />
+              <mxPoint x="960" y="308" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

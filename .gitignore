@@ -1,0 +1,13 @@
+__pycache__/
+*.pyc
+venv/
+.venv/
+.env
+uploads/
+chroma_db_data/
+Dataset/
+evaluation/
+lib/
+*.sql
+*.mp4
+.ipynb_checkpoints/

@@ -1,0 +1,683 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Powered Learning Path Generator — Teacher Dashboard</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,400&family=DM+Sans:wght@300;400;500&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/static/css/theme.css">
+<script>
+  (function() {
+    try {
+      const savedTheme = localStorage.getItem('app-theme');
+      const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+      const theme = savedTheme || (prefersDark ? 'dark' : 'light');
+      document.documentElement.setAttribute('data-theme', theme);
+    } catch(e) {}
+  })();
+</script>
+<style>
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+  }
+  body::before {
+    content: '';
+    position: fixed; inset: 0;
+    background-image:
+      linear-gradient(var(--grid-line, rgba(165,243,192,0.02)) 1px, transparent 1px),
+      linear-gradient(90deg, var(--grid-line, rgba(165,243,192,0.02)) 1px, transparent 1px);
+    background-size: 48px 48px;
+    pointer-events: none; z-index: 0;
+  }
+
+  nav {
+    position: sticky; top: 0; z-index: 10;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 18px 40px;
+    border-bottom: 1px solid var(--border);
+    background: var(--nav-bg, rgba(8,10,15,0.85));
+    backdrop-filter: blur(12px);
+  }
+  .logo { font-family: 'Playfair Display', serif; font-size: 20px; color: var(--heading); }
+  .logo span { color: var(--accent2); }
+  .nav-right { display: flex; align-items: center; gap: 14px; }
+  .nav-pill {
+    font-family: 'DM Mono', monospace; font-size: 11px;
+    color: var(--accent2); background: var(--accent2-light, rgba(165,243,192,0.1));
+    border: 1px solid var(--accent2-light-border, rgba(165,243,192,0.2));
+    padding: 4px 12px; border-radius: 20px; letter-spacing: 0.06em;
+  }
+  .nav-link { font-size: 13px; color: var(--dim); text-decoration: none; transition: color 0.2s; }
+  .nav-link:hover { color: var(--text); }
+
+  /* MAIN LAYOUT */
+  .page { position: relative; z-index: 1; max-width: 1200px; margin: 0 auto; padding: 40px; }
+
+  .page-header { margin-bottom: 36px; }
+  .page-header h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 32px; color: var(--heading); margin-bottom: 6px;
+  }
+  .page-header p { font-size: 14px; color: var(--dim); font-weight: 300; }
+
+  /* STATS ROW */
+  .stats-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-bottom: 36px; }
+  .stat-card {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 12px; padding: 20px 22px;
+    box-shadow: var(--card-shadow, none);
+  }
+  .stat-label {
+    font-family: 'DM Mono', monospace; font-size: 10px;
+    color: var(--muted); letter-spacing: 0.1em;
+    text-transform: uppercase; margin-bottom: 10px;
+  }
+  .stat-val {
+    font-family: 'Playfair Display', serif;
+    font-size: 28px; color: var(--heading);
+  }
+  .stat-val.blue  { color: var(--accent); }
+  .stat-val.green { color: var(--accent2); }
+  .stat-val.amber { color: var(--accent3); }
+  .stat-sub { font-size: 12px; color: var(--muted); margin-top: 4px; }
+
+  /* TWO COLUMN */
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-bottom: 24px; }
+  .full-col { margin-bottom: 24px; }
+
+  /* CARDS */
+  .card {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 14px; overflow: hidden;
+    box-shadow: var(--card-shadow, none);
+  }
+  .card-head {
+    padding: 18px 24px 16px;
+    border-bottom: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .card-head h3 {
+    font-family: 'Playfair Display', serif; font-size: 17px; color: var(--heading);
+  }
+  .card-head .sub { font-size: 12px; color: var(--muted); margin-top: 2px; }
+  .card-body { padding: 20px 24px; }
+
+  /* UPLOAD SECTION */
+  .upload-zone {
+    border: 2px dashed var(--border2);
+    border-radius: 10px;
+    padding: 36px 24px;
+    text-align: center;
+    transition: all 0.25s;
+    cursor: pointer;
+    position: relative;
+  }
+  .upload-zone:hover, .upload-zone.dragover {
+    border-color: var(--card-hover-border-green, rgba(165,243,192,0.4));
+    background: var(--accent2-light, rgba(165,243,192,0.03));
+  }
+  .upload-zone input[type="file"] {
+    position: absolute; inset: 0; opacity: 0; cursor: pointer; width: 100%; height: 100%;
+  }
+  .upload-icon { font-size: 32px; margin-bottom: 12px; }
+  .upload-zone h4 { font-size: 15px; color: var(--text); margin-bottom: 6px; }
+  .upload-zone p { font-size: 12.5px; color: var(--muted); font-weight: 300; }
+
+  .btn-upload {
+    display: inline-block; margin-top: 16px;
+    background: var(--accent2-btn-bg, var(--accent2));
+    color: var(--accent2-btn-text, #080a0f);
+    border: none; border-radius: 8px;
+    padding: 10px 24px;
+    font-family: 'DM Sans', sans-serif; font-size: 13.5px; font-weight: 500;
+    cursor: pointer; transition: opacity 0.2s, transform 0.15s;
+    pointer-events: none;
+  }
+  .btn-upload.active { pointer-events: all; }
+  .btn-upload:hover { opacity: 0.88; transform: translateY(-1px); }
+  .btn-upload:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
+
+  .selected-file {
+    display: none; margin-top: 12px;
+    font-family: 'DM Mono', monospace; font-size: 12px;
+    color: var(--accent2);
+    background: var(--accent2-light, rgba(165,243,192,0.08));
+    border: 1px solid var(--accent2-light-border, rgba(165,243,192,0.2));
+    padding: 6px 14px; border-radius: 6px;
+    align-items: center; gap: 8px;
+  }
+  .selected-file.visible { display: flex; }
+
+  /* UPLOAD RESULT */
+  .upload-result {
+    display: none; margin-top: 14px;
+    border-radius: 8px; padding: 14px 16px;
+    font-size: 13.5px;
+  }
+  .upload-result.success {
+    display: block;
+    background: var(--accent2-light, rgba(165,243,192,0.08));
+    border: 1px solid var(--accent2-light-border, rgba(165,243,192,0.2));
+    color: var(--accent2);
+  }
+  .upload-result.error {
+    display: block;
+    background: var(--accent4-light, rgba(248,113,113,0.08));
+    border: 1px solid var(--accent4-light-border, rgba(248,113,113,0.2));
+    color: var(--accent4);
+  }
+
+  /* PROGRESS BAR */
+  .progress-wrap { margin-top: 12px; display: none; }
+  .progress-wrap.visible { display: block; }
+  .progress-bar {
+    height: 4px; background: var(--border2); border-radius: 2px; overflow: hidden;
+  }
+  .progress-fill {
+    height: 100%; background: var(--accent2);
+    width: 0%; transition: width 0.3s;
+    border-radius: 2px;
+  }
+  .progress-label { font-size: 11px; color: var(--muted); margin-top: 6px; font-family: 'DM Mono', monospace; }
+
+  /* TEXTBOOKS LIST */
+  .tb-list { display: flex; flex-direction: column; gap: 8px; }
+  .tb-item {
+    display: flex; align-items: center; gap: 12px;
+    padding: 10px 14px;
+    background: var(--surface2); border: 1px solid var(--border);
+    border-radius: 8px;
+  }
+  .tb-icon {
+    width: 32px; height: 32px; border-radius: 6px;
+    background: var(--accent2-light, rgba(165,243,192,0.1));
+    color: var(--accent2);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 14px; flex-shrink: 0;
+  }
+  .tb-name { font-size: 13px; color: var(--text); flex: 1; }
+  .tb-tag {
+    font-family: 'DM Mono', monospace; font-size: 10px;
+    color: var(--accent2); background: var(--accent2-light, rgba(165,243,192,0.08));
+    border: 1px solid var(--accent2-light-border, rgba(165,243,192,0.15));
+    padding: 2px 8px; border-radius: 4px;
+  }
+  .tb-empty { font-size: 13px; color: var(--muted); text-align: center; padding: 20px 0; font-style: italic; }
+
+  /* KNOWLEDGE GRAPH STATS */
+  .graph-stats { display: flex; flex-direction: column; gap: 10px; }
+  .graph-row {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 10px 14px;
+    background: var(--surface2); border: 1px solid var(--border); border-radius: 8px;
+  }
+  .graph-row-label { font-size: 13px; color: var(--dim); }
+  .graph-row-val {
+    font-family: 'DM Mono', monospace; font-size: 13px;
+    color: var(--accent); font-weight: 500;
+  }
+
+  /* RAG VECTOR METER */
+  .vector-meter { margin-top: 4px; }
+  .vector-bar {
+    height: 6px; background: var(--border2); border-radius: 3px;
+    overflow: hidden; margin-bottom: 6px;
+  }
+  .vector-fill {
+    height: 100%; background: linear-gradient(90deg, var(--accent), var(--accent2));
+    border-radius: 3px; transition: width 0.6s;
+  }
+  .vector-labels { display: flex; justify-content: space-between; }
+  .vector-labels span { font-family: 'DM Mono', monospace; font-size: 10px; color: var(--muted); }
+
+  /* QUERY TEST */
+  .query-row { display: flex; gap: 8px; margin-bottom: 12px; }
+  .query-input {
+    flex: 1; background: var(--surface2);
+    border: 1px solid var(--border2); border-radius: 8px;
+    padding: 10px 14px;
+    font-family: 'DM Sans', sans-serif; font-size: 13.5px;
+    color: var(--text); outline: none; transition: border-color 0.2s, box-shadow 0.2s;
+  }
+  .query-input:focus {
+    border-color: var(--accent2);
+    box-shadow: 0 0 0 2px var(--accent2-light-border, rgba(165,243,192,0.2));
+  }
+  .query-input::placeholder { color: var(--muted); }
+  .btn-query {
+    background: var(--accent2-light, rgba(165,243,192,0.12));
+    border: 1px solid var(--accent2-light-border, rgba(165,243,192,0.25)); border-radius: 8px;
+    padding: 10px 18px;
+    font-family: 'DM Mono', monospace; font-size: 12px;
+    color: var(--accent2); cursor: pointer; transition: all 0.2s;
+    white-space: nowrap;
+  }
+  .btn-query:hover { background: var(--accent2-light-border, rgba(165,243,192,0.18)); }
+  .query-result {
+    background: var(--surface2); border: 1px solid var(--border);
+    border-radius: 8px; padding: 14px;
+    font-size: 13px; color: var(--dim); line-height: 1.65;
+    min-height: 60px;
+    display: none;
+  }
+  .query-result.visible { display: block; }
+  .query-verified {
+    font-family: 'DM Mono', monospace; font-size: 10px;
+    color: var(--accent2); margin-bottom: 8px; display: block; opacity: 0.9;
+  }
+
+  @media (max-width: 900px) {
+    nav { padding: 16px 20px; }
+    .stats-row { grid-template-columns: 1fr 1fr; }
+    .two-col { grid-template-columns: 1fr; }
+    .page { padding: 24px; }
+  }
+  @media (max-width: 640px) {
+    .nav-pill { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="logo">AI Powered <span>Learning Path</span></div>
+  <div class="nav-right">
+    <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme" title="Toggle theme">
+      <span class="theme-toggle-icon">☀️</span>
+      <span class="theme-toggle-text">Light</span>
+    </button>
+    <span class="nav-pill">Educator View</span>
+    <a href="/" class="nav-link">← Home</a>
+    <a href="/student" class="nav-link">Student →</a>
+  </div>
+</nav>
+
+<div class="page">
+
+  <div class="page-header">
+    <h1>Educator Dashboard</h1>
+    <p>Manage the RAG knowledge base, upload verified textbooks, and monitor system status.</p>
+  </div>
+
+  <!-- STATS -->
+  <div class="stats-row" id="statsRow">
+    <div class="stat-card">
+      <div class="stat-label">Total Vectors</div>
+      <div class="stat-val blue" id="statVectors">—</div>
+      <div class="stat-sub">ChromaDB embeddings</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">Textbooks Uploaded</div>
+      <div class="stat-val green" id="statTextbooks">—</div>
+      <div class="stat-sub">PDF knowledge sources</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">Graph Nodes</div>
+      <div class="stat-val amber" id="statNodes">33</div>
+      <div class="stat-sub">Knowledge graph</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">RAG Status</div>
+      <div class="stat-val green" id="statStatus">Active</div>
+      <div class="stat-sub">Anti-hallucination</div>
+    </div>
+  </div>
+
+  <div class="two-col">
+
+    <!-- UPLOAD CARD -->
+    <div class="card">
+      <div class="card-head">
+        <div>
+          <h3>Upload Textbook</h3>
+          <div class="sub">PDF is chunked and embedded into the RAG knowledge base</div>
+        </div>
+      </div>
+      <div class="card-body">
+        <div class="upload-zone" id="uploadZone">
+          <input type="file" accept=".pdf" id="fileInput" onchange="handleFileSelect(this)">
+          <div class="upload-icon">📄</div>
+          <h4>Drop a PDF here or click to browse</h4>
+          <p>Verified textbooks, lecture notes, course syllabi</p>
+        </div>
+
+        <div class="selected-file" id="selectedFile">
+          <span>📄</span>
+          <span id="selectedFileName"></span>
+        </div>
+
+        <div class="progress-wrap" id="progressWrap">
+          <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+          <div class="progress-label" id="progressLabel">Processing...</div>
+        </div>
+
+        <div class="upload-result" id="uploadResult"></div>
+
+        <button class="btn-upload" id="uploadBtn" onclick="uploadTextbook()" disabled>
+          Upload &amp; Embed
+        </button>
+      </div>
+    </div>
+
+    <!-- TEXTBOOKS LIST -->
+    <div class="card">
+      <div class="card-head">
+        <div>
+          <h3>Knowledge Base</h3>
+          <div class="sub">Uploaded verified sources</div>
+        </div>
+      </div>
+      <div class="card-body">
+        <div class="tb-list" id="tbList">
+          <div class="tb-empty">Loading...</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- GRAPH NODES LIST -->
+    <div class="card">
+      <div class="card-head">
+        <div>
+          <h3>Generated Graph Nodes</h3>
+          <div class="sub">All available learning entities extracted from Gemini</div>
+        </div>
+      </div>
+      <div class="card-body">
+        <div style="display:flex;gap:8px;flex-wrap:wrap;max-height:220px;overflow-y:auto;padding-right:4px;" id="nodesContainer">
+          <div class="tb-empty" style="width:100%">Loading nodes...</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="two-col">
+
+    <!-- RAG QUERY TEST -->
+    <div class="card">
+      <div class="card-head">
+        <div>
+          <h3>Test RAG Query</h3>
+          <div class="sub">Verify anti-hallucination is working</div>
+        </div>
+      </div>
+      <div class="card-body">
+        <div class="query-row">
+          <input
+            type="text"
+            class="query-input"
+            id="queryInput"
+            placeholder="Ask something from the textbooks..."
+            onkeydown="if(event.key==='Enter') testQuery()"
+          />
+          <button class="btn-query" onclick="testQuery()">Query</button>
+        </div>
+        <div class="query-result" id="queryResult"></div>
+        <div style="margin-top:10px">
+          <div style="font-size:11px;color:var(--muted);font-family:'DM Mono',monospace;margin-bottom:6px">Quick tests:</div>
+          <div style="display:flex;gap:6px;flex-wrap:wrap">
+            <span class="quick-btn" onclick="setQuery('What is feature engineering?')" style="font-family:'DM Mono',monospace;font-size:11px;color:var(--dim);background:var(--surface2);border:1px solid var(--border);border-radius:6px;padding:4px 10px;cursor:pointer">feature engineering</span>
+            <span class="quick-btn" onclick="setQuery('What is a feature store?')" style="font-family:'DM Mono',monospace;font-size:11px;color:var(--dim);background:var(--surface2);border:1px solid var(--border);border-radius:6px;padding:4px 10px;cursor:pointer">feature store</span>
+            <span class="quick-btn" onclick="setQuery('Who won the cricket world cup?')" style="font-family:'DM Mono',monospace;font-size:11px;color:var(--muted);background:var(--surface2);border:1px solid var(--border);border-radius:6px;padding:4px 10px;cursor:pointer">off-topic test</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- GRAPH STATS -->
+    <div class="card">
+      <div class="card-head">
+        <div>
+          <h3>Knowledge Graph</h3>
+          <div class="sub">Prerequisite graph — automated ontology</div>
+        </div>
+      </div>
+      <div class="card-body">
+        <div class="graph-stats">
+          <div class="graph-row">
+            <span class="graph-row-label">Total nodes</span>
+            <span class="graph-row-val">33</span>
+          </div>
+          <div class="graph-row">
+            <span class="graph-row-label">Node types</span>
+            <span class="graph-row-val">course · concept</span>
+          </div>
+          <div class="graph-row">
+            <span class="graph-row-label">Edge type</span>
+            <span class="graph-row-val">prerequisite</span>
+          </div>
+          <div class="graph-row">
+            <span class="graph-row-label">Built via</span>
+            <span class="graph-row-val">Gemini LLM</span>
+          </div>
+          <div class="graph-row">
+            <span class="graph-row-label">Format</span>
+            <span class="graph-row-val">GraphML</span>
+          </div>
+        </div>
+
+        <div style="margin-top:16px">
+          <div class="stat-label" style="margin-bottom:8px">Vector coverage</div>
+          <div class="vector-meter">
+            <div class="vector-bar">
+              <div class="vector-fill" id="vectorFill" style="width:0%"></div>
+            </div>
+            <div class="vector-labels">
+              <span>0</span>
+              <span id="vectorCount">— vectors</span>
+              <span>5000</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+</div>
+
+<script>
+  let selectedFile = null;
+
+  // Load stats and nodes on page load
+  window.addEventListener('load', () => {
+    loadStats();
+    loadNodes();
+  });
+
+  async function loadNodes() {
+    try {
+      const res = await fetch('/api/nodes');
+      const data = await res.json();
+      const container = document.getElementById('nodesContainer');
+      if (data.nodes.length === 0) {
+        container.innerHTML = '<div class="tb-empty" style="width:100%">No nodes found.</div>';
+      } else {
+        container.innerHTML = data.nodes.map(n => `
+          <span style="font-family:'DM Mono',monospace;font-size:11px;color:var(--text);background:var(--accent-light, rgba(79,140,255,0.08));border:1px solid var(--accent-light-border, rgba(79,140,255,0.2));border-radius:6px;padding:5px 12px;letter-spacing:0.04em;">
+            ${escHtml(n)}
+          </span>
+        `).join('');
+      }
+    } catch {
+      document.getElementById('nodesContainer').innerHTML = '<div class="tb-empty" style="width:100%;color:var(--accent4)">Failed to load nodes.</div>';
+    }
+  }
+
+  async function loadStats() {
+    try {
+      const res = await fetch('/api/textbooks');
+      const data = await res.json();
+
+      document.getElementById('statVectors').textContent = data.total_vectors.toLocaleString();
+      document.getElementById('statTextbooks').textContent = data.textbooks.length;
+
+      // Vector bar
+      const pct = Math.min((data.total_vectors / 5000) * 100, 100);
+      document.getElementById('vectorFill').style.width = pct + '%';
+      document.getElementById('vectorCount').textContent = data.total_vectors.toLocaleString() + ' vectors';
+
+      // Textbooks list
+      const list = document.getElementById('tbList');
+      if (data.textbooks.length === 0) {
+        list.innerHTML = '<div class="tb-empty">No textbooks uploaded yet.</div>';
+      } else {
+        list.innerHTML = data.textbooks.map(name => `
+          <div class="tb-item">
+            <div class="tb-icon">📄</div>
+            <div class="tb-name">${escHtml(name)}</div>
+            <span class="tb-tag">embedded</span>
+          </div>
+        `).join('');
+      }
+    } catch (e) {
+      document.getElementById('statStatus').textContent = 'Offline';
+      document.getElementById('statStatus').style.color = 'var(--accent4)';
+    }
+  }
+
+  function handleFileSelect(input) {
+    const file = input.files[0];
+    if (!file) return;
+    selectedFile = file;
+
+    const nameEl = document.getElementById('selectedFileName');
+    const fileEl = document.getElementById('selectedFile');
+    const btn = document.getElementById('uploadBtn');
+
+    nameEl.textContent = file.name;
+    fileEl.classList.add('visible');
+    btn.disabled = false;
+    btn.classList.add('active');
+
+    // Clear previous result
+    document.getElementById('uploadResult').className = 'upload-result';
+    document.getElementById('uploadResult').textContent = '';
+  }
+
+  async function uploadTextbook() {
+    if (!selectedFile) return;
+
+    const btn = document.getElementById('uploadBtn');
+    const resultEl = document.getElementById('uploadResult');
+    const progressWrap = document.getElementById('progressWrap');
+    const progressFill = document.getElementById('progressFill');
+    const progressLabel = document.getElementById('progressLabel');
+
+    btn.disabled = true;
+    btn.textContent = 'Uploading...';
+    resultEl.className = 'upload-result';
+    progressWrap.classList.add('visible');
+    progressFill.style.width = '0%';
+    progressLabel.textContent = 'Uploading PDF...';
+
+    // Animate progress
+    let prog = 0;
+    const interval = setInterval(() => {
+      prog = Math.min(prog + 8, 85);
+      progressFill.style.width = prog + '%';
+      if (prog > 30) progressLabel.textContent = 'Extracting text...';
+      if (prog > 60) progressLabel.textContent = 'Embedding chunks...';
+    }, 200);
+
+    const formData = new FormData();
+    formData.append('file', selectedFile);
+
+    try {
+      const res = await fetch('/api/upload_textbook', {
+        method: 'POST',
+        body: formData
+      });
+      const data = await res.json();
+
+      clearInterval(interval);
+      progressFill.style.width = '100%';
+      progressLabel.textContent = 'Complete!';
+
+      if (data.status === 'success') {
+        resultEl.className = 'upload-result success';
+        resultEl.innerHTML = `
+          ✦ ${escHtml(data.message)}<br>
+          <span style="font-family:'DM Mono',monospace;font-size:11px;opacity:0.8">
+            ${data.chunks_added} chunks added · ${data.total_vectors} total vectors
+          </span>
+        `;
+        loadStats(); // refresh stats
+      } else {
+        resultEl.className = 'upload-result error';
+        resultEl.textContent = data.message;
+      }
+    } catch (e) {
+      clearInterval(interval);
+      resultEl.className = 'upload-result error';
+      resultEl.textContent = 'Upload failed. Check that Flask is running.';
+    } finally {
+      btn.disabled = false;
+      btn.textContent = 'Upload & Embed';
+      setTimeout(() => {
+        progressWrap.classList.remove('visible');
+        progressFill.style.width = '0%';
+      }, 2000);
+    }
+  }
+
+  function setQuery(val) {
+    document.getElementById('queryInput').value = val;
+    testQuery();
+  }
+
+  async function testQuery() {
+    const query = document.getElementById('queryInput').value.trim();
+    if (!query) return;
+
+    const resultEl = document.getElementById('queryResult');
+    resultEl.className = 'query-result visible';
+    resultEl.innerHTML = '<span style="color:var(--muted);font-style:italic">Querying verified sources...</span>';
+
+    try {
+      const res = await fetch('/api/chat', {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({message: query})
+      });
+      const data = await res.json();
+      resultEl.innerHTML = `
+        <span class="query-verified">✦ grounded response</span>
+        ${escHtml(data.response)}
+      `;
+    } catch (e) {
+      resultEl.innerHTML = '<span style="color:var(--accent4)">Server error.</span>';
+    }
+  }
+
+  // Drag and drop
+  const zone = document.getElementById('uploadZone');
+  zone.addEventListener('dragover', e => { e.preventDefault(); zone.classList.add('dragover'); });
+  zone.addEventListener('dragleave', () => zone.classList.remove('dragover'));
+  zone.addEventListener('drop', e => {
+    e.preventDefault();
+    zone.classList.remove('dragover');
+    const file = e.dataTransfer.files[0];
+    if (file && file.name.endsWith('.pdf')) {
+      selectedFile = file;
+      document.getElementById('selectedFileName').textContent = file.name;
+      document.getElementById('selectedFile').classList.add('visible');
+      document.getElementById('uploadBtn').disabled = false;
+      document.getElementById('uploadBtn').classList.add('active');
+    }
+  });
+
+  function escHtml(str) {
+    return String(str)
+      .replace(/&/g,'&amp;').replace(/</g,'&lt;')
+      .replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+  }
+</script>
+<script src="/static/js/theme.js"></script>
+</body>
+</html>

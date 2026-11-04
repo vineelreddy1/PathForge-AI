@@ -1,0 +1,257 @@
+/* ==========================================================================
+   CENTRALIZED THEME DESIGN TOKENS & SYSTEM
+   AI-Powered Learning Path Generator
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   DARK THEME (Default & Reference Design)
+   Exact original color values preserved 100%
+   -------------------------------------------------------------------------- */
+:root,
+[data-theme="dark"] {
+  --theme-name: 'dark';
+
+  /* Base backgrounds */
+  --bg: #080a0f;
+  --surface: #0e1118;
+  --surface2: #131620;
+  --surface3: #181d2a;
+  --nav-bg: rgba(8, 10, 15, 0.85);
+
+  /* Borders & Dividers */
+  --border: #1c2030;
+  --border2: #252a3a;
+  --border-subtle: rgba(255, 255, 255, 0.04);
+  --card-hover-border: rgba(79, 140, 255, 0.4);
+  --card-hover-border-green: rgba(165, 243, 192, 0.4);
+
+  /* Typography */
+  --text: #e8eaf0;
+  --heading: #ffffff;
+  --muted: #5a6070;
+  --dim: #8892a4;
+
+  /* Primary Accent: Blue */
+  --accent: #4f8cff;
+  --accent-hover: #3b7ced;
+  --accent-light: rgba(79, 140, 255, 0.1);
+  --accent-light-border: rgba(79, 140, 255, 0.22);
+  --accent-glow: rgba(79, 140, 255, 0.15);
+
+  /* Secondary Accent: Mint / Green */
+  --accent2: #a5f3c0;
+  --accent2-hover: #86e9a8;
+  --accent2-light: rgba(165, 243, 192, 0.1);
+  --accent2-light-border: rgba(165, 243, 192, 0.2);
+  --accent2-btn-bg: #a5f3c0;
+  --accent2-btn-text: #080a0f;
+
+  /* Tertiary & Warning Accents */
+  --accent3: #fbbf24;
+  --accent3-light: rgba(251, 191, 36, 0.1);
+  --accent3-light-border: rgba(251, 191, 36, 0.25);
+
+  /* Error / Danger */
+  --accent4: #f87171;
+  --accent4-light: rgba(248, 113, 113, 0.1);
+  --accent4-light-border: rgba(248, 113, 113, 0.25);
+
+  /* Ambient Grid & Glow Orbs */
+  --grid-line: rgba(79, 140, 255, 0.03);
+  --orb1-bg: rgba(79, 140, 255, 0.06);
+  --orb2-bg: rgba(165, 243, 192, 0.05);
+
+  /* Component specifics */
+  --card-shadow: none;
+  --card-shadow-hover: 0 8px 30px rgba(0, 0, 0, 0.4);
+  --badge-default-bg: rgba(255, 255, 255, 0.05);
+  --badge-default-text: #5a6070;
+  --xai-bg: rgba(165, 243, 192, 0.03);
+  --user-msg-bg: rgba(79, 140, 255, 0.12);
+  --user-msg-border: rgba(79, 140, 255, 0.2);
+  --scrollbar-thumb: #252a3a;
+  --scrollbar-thumb-hover: #363d52;
+
+  /* Theme Toggle Component */
+  --toggle-bg: rgba(19, 22, 32, 0.9);
+  --toggle-border: #252a3a;
+  --toggle-hover-border: rgba(79, 140, 255, 0.4);
+  --toggle-text: #e8eaf0;
+  --toggle-icon-active: #fbbf24; /* Warm sun in dark mode */
+}
+
+/* --------------------------------------------------------------------------
+   LIGHT THEME
+   Clean, crisp, modern slate/white aesthetic with high WCAG contrast
+   -------------------------------------------------------------------------- */
+:root[data-theme="light"],
+[data-theme="light"] {
+  --theme-name: 'light';
+
+  /* Base backgrounds */
+  --bg: #f8fafc;
+  --surface: #ffffff;
+  --surface2: #f1f5f9;
+  --surface3: #e2e8f0;
+  --nav-bg: rgba(255, 255, 255, 0.9);
+
+  /* Borders & Dividers */
+  --border: #e2e8f0;
+  --border2: #cbd5e1;
+  --border-subtle: rgba(0, 0, 0, 0.04);
+  --card-hover-border: rgba(37, 99, 235, 0.4);
+  --card-hover-border-green: rgba(5, 150, 105, 0.4);
+
+  /* Typography */
+  --text: #1e293b;
+  --heading: #0f172a;
+  --muted: #64748b;
+  --dim: #475569;
+
+  /* Primary Accent: Crisp Accessible Blue */
+  --accent: #2563eb;
+  --accent-hover: #1d4ed8;
+  --accent-light: rgba(37, 99, 235, 0.08);
+  --accent-light-border: rgba(37, 99, 235, 0.25);
+  --accent-glow: rgba(37, 99, 235, 0.12);
+
+  /* Secondary Accent: High-Contrast Emerald Green */
+  --accent2: #059669;
+  --accent2-hover: #047857;
+  --accent2-light: rgba(5, 150, 105, 0.08);
+  --accent2-light-border: rgba(5, 150, 105, 0.25);
+  --accent2-btn-bg: #059669;
+  --accent2-btn-text: #ffffff;
+
+  /* Tertiary & Warning Accents */
+  --accent3: #d97706;
+  --accent3-light: rgba(217, 119, 6, 0.09);
+  --accent3-light-border: rgba(217, 119, 6, 0.3);
+
+  /* Error / Danger */
+  --accent4: #dc2626;
+  --accent4-light: rgba(220, 38, 38, 0.08);
+  --accent4-light-border: rgba(220, 38, 38, 0.25);
+
+  /* Ambient Grid & Glow Orbs */
+  --grid-line: rgba(37, 99, 235, 0.04);
+  --orb1-bg: rgba(37, 99, 235, 0.06);
+  --orb2-bg: rgba(5, 150, 105, 0.05);
+
+  /* Component specifics */
+  --card-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.06), 0 1px 2px -1px rgba(0, 0, 0, 0.04);
+  --card-shadow-hover: 0 10px 25px -3px rgba(15, 23, 42, 0.08), 0 4px 6px -4px rgba(15, 23, 42, 0.04);
+  --badge-default-bg: rgba(15, 23, 42, 0.05);
+  --badge-default-text: #64748b;
+  --xai-bg: rgba(5, 150, 105, 0.04);
+  --user-msg-bg: rgba(37, 99, 235, 0.09);
+  --user-msg-border: rgba(37, 99, 235, 0.2);
+  --scrollbar-thumb: #cbd5e1;
+  --scrollbar-thumb-hover: #94a3b8;
+
+  /* Theme Toggle Component */
+  --toggle-bg: #ffffff;
+  --toggle-border: #cbd5e1;
+  --toggle-hover-border: rgba(37, 99, 235, 0.4);
+  --toggle-text: #1e293b;
+  --toggle-icon-active: #6366f1; /* Deep indigo moon in light mode */
+}
+
+/* --------------------------------------------------------------------------
+   SMOOTH THEME TRANSITIONS
+   Applied to all themed elements without sluggishness or layout shifts
+   -------------------------------------------------------------------------- */
+body,
+nav,
+.card,
+.stat-card,
+.role-card,
+.step-card,
+.goal-box,
+.chat-panel,
+.xai-panel,
+.msg,
+.tb-item,
+.graph-row,
+.goal-input,
+.chat-input,
+.query-input,
+.theme-toggle,
+.quick-btn,
+.features,
+.feat {
+  transition:
+    background-color 0.25s ease,
+    border-color 0.25s ease,
+    color 0.2s ease,
+    box-shadow 0.25s ease;
+}
+
+/* --------------------------------------------------------------------------
+   THEME SWITCH BUTTON / TOGGLE COMPONENT
+   Compact, sleek, accessible, responsive
+   -------------------------------------------------------------------------- */
+.theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  background: var(--toggle-bg);
+  border: 1px solid var(--toggle-border);
+  color: var(--toggle-text);
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-family: 'DM Mono', monospace;
+  font-size: 11.5px;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  outline: none;
+  user-select: none;
+  flex-shrink: 0;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+}
+
+.theme-toggle:hover {
+  border-color: var(--toggle-hover-border);
+  transform: translateY(-1px);
+}
+
+.theme-toggle:active {
+  transform: translateY(0);
+}
+
+.theme-toggle:focus-visible {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 2px var(--accent-glow);
+}
+
+.theme-toggle-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 16px;
+  height: 16px;
+  font-size: 13px;
+  line-height: 1;
+  transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.theme-toggle:hover .theme-toggle-icon {
+  transform: rotate(18deg) scale(1.1);
+}
+
+.theme-toggle-text {
+  font-size: 11px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+/* Responsive adjustment for compact screens */
+@media (max-width: 640px) {
+  .theme-toggle {
+    padding: 6px 8px;
+    gap: 4px;
+  }
+  .theme-toggle-text {
+    display: none;
+  }
+}

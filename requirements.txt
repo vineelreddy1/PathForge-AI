@@ -1,0 +1,13 @@
+flask
+python-dotenv
+mysql-connector-python
+networkx
+pyvis
+chromadb
+sentence-transformers
+google-genai
+pypdf
+pandas
+matplotlib
+python-docx
+werkzeug
