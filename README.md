@@ -55,22 +55,27 @@ python -m venv venv
 venv\Scripts\activate            # Windows (source venv/bin/activate on Linux/macOS)
 pip install -r requirements.txt
 
-# 1. Create the database
-mysql -u root -p -e "CREATE DATABASE learning_path_generator"
-mysql -u root -p learning_path_generator < schema.sql
+# 1. Configure your environment variables
+copy .env.example .env           # fill in GOOGLE_API_KEY and local/cloud DB settings
 
-# 2. Add your keys
-copy .env.example .env           # then fill in GOOGLE_API_KEY and DB_PASSWORD
-
-# 3. Load your course data into the tables, then build the graph and vector store
-python build_knowledge_graph.py
+# 2. Seed curriculum & Knowledge Graph (also auto-runs on app startup if DB is empty)
+python seed_expanded_curriculum.py
 python setup_vectordb.py
 
-# 4. Start the app
+# 3. Start the app
 python app.py
 ```
 
-Course datasets are not included in this repository.
+## Deploy to Cloud (GitHub + TiDB Cloud + Render)
+
+Full step-by-step deployment instructions are in [DEPLOYMENT.md](DEPLOYMENT.md):
+
+1. **GitHub Repository**: `https://github.com/vineelreddy1/PathForge-AI.git`
+2. **Database (TiDB Cloud Starter)**: Create/open your TiDB cluster, copy `DB_HOST`, `DB_PORT` (`4000`), `DB_USER`, and `DB_PASSWORD`, and set `DB_NAME=learning_path_generator` (do not use `sys`). TLS is auto-enabled via `certifi`, and `init_cloud_db()` automatically creates all 5 tables and seeds all 8 CSE/AI tracks on first boot.
+3. **Web Service (Render)**: Connect the GitHub repo as a **Blueprint** (`render.yaml`) or Python Web Service:
+   - **Build Command**: `pip install -r requirements.txt && python setup_vectordb.py`
+   - **Start Command**: `gunicorn app:app --bind 0.0.0.0:$PORT --workers 1 --threads 4 --timeout 120`
+   - **Environment Variables**: `GOOGLE_API_KEY`, `DB_HOST`, `DB_PORT`, `DB_USER`, `DB_PASSWORD`, `DB_NAME`
 
 ## License
 

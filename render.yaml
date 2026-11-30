@@ -1,0 +1,22 @@
+services:
+  - type: web
+    name: ai-learning-path-generator
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt && python setup_vectordb.py
+    startCommand: gunicorn app:app --bind 0.0.0.0:$PORT --workers 1 --threads 4 --timeout 120
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.11.9
+      - key: GOOGLE_API_KEY
+        sync: false
+      - key: DB_HOST
+        sync: false
+      - key: DB_PORT
+        value: "4000"
+      - key: DB_USER
+        sync: false
+      - key: DB_PASSWORD
+        sync: false
+      - key: DB_NAME
+        value: learning_path_generator

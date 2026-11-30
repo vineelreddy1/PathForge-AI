@@ -134,6 +134,222 @@
   <data key="d0">course</data>
   <data key="d1">CLMGA02</data>
 </node>
+<node id="Natural Language Processing (NLP) &amp; Transformers">
+  <data key="d0">concept</data>
+  <data key="d1">CSENLP00</data>
+</node>
+<node id="Python Text Processing, Regex &amp; Classical NLP">
+  <data key="d0">course</data>
+  <data key="d1">CSENLP01</data>
+</node>
+<node id="Word Embeddings: Word2Vec, GloVe &amp; FastText">
+  <data key="d0">course</data>
+  <data key="d1">CSENLP02</data>
+</node>
+<node id="Sequence Modeling with RNNs, LSTMs &amp; Attention">
+  <data key="d0">course</data>
+  <data key="d1">CSENLP03</data>
+</node>
+<node id="Transformer Architecture &amp; Self-Attention">
+  <data key="d0">course</data>
+  <data key="d1">CSENLP04</data>
+</node>
+<node id="Fine-Tuning BERT &amp; GPT with Hugging Face">
+  <data key="d0">course</data>
+  <data key="d1">CSENLP05</data>
+</node>
+<node id="Production NLP Systems, Evaluation &amp; Inference">
+  <data key="d0">course</data>
+  <data key="d1">CSENLP06</data>
+</node>
+<node id="Generative AI, LLMs &amp; RAG Engineering">
+  <data key="d0">concept</data>
+  <data key="d1">CSEGEN00</data>
+</node>
+<node id="Machine Learning &amp; Deep Learning">
+  <data key="d0">concept</data>
+  <data key="d1">CSEML00</data>
+</node>
+<node id="Python Scientific Stack: NumPy, Pandas &amp; Matplotlib">
+  <data key="d0">course</data>
+  <data key="d1">CSEML01</data>
+</node>
+<node id="Mathematics for ML: Linear Algebra, Calculus &amp; Probability">
+  <data key="d0">course</data>
+  <data key="d1">CSEML02</data>
+</node>
+<node id="Supervised &amp; Unsupervised Classical ML Algorithms">
+  <data key="d0">course</data>
+  <data key="d1">CSEML03</data>
+</node>
+<node id="Neural Networks, Backpropagation &amp; PyTorch">
+  <data key="d0">course</data>
+  <data key="d1">CSEML04</data>
+</node>
+<node id="Convolutional Neural Networks &amp; Modern Architectures">
+  <data key="d0">course</data>
+  <data key="d1">CSEML05</data>
+</node>
+<node id="Regularization, Hyperparameter Tuning &amp; ML Deployment">
+  <data key="d0">course</data>
+  <data key="d1">CSEML06</data>
+</node>
+<node id="Foundations of Large Language Models &amp; Tokenization">
+  <data key="d0">course</data>
+  <data key="d1">CSEGEN01</data>
+</node>
+<node id="Structured Prompt Engineering &amp; Tool Calling">
+  <data key="d0">course</data>
+  <data key="d1">CSEGEN02</data>
+</node>
+<node id="Embeddings, Semantic Search &amp; Vector Databases">
+  <data key="d0">course</data>
+  <data key="d1">CSEGEN03</data>
+</node>
+<node id="Retrieval-Augmented Generation (RAG) Pipelines">
+  <data key="d0">course</data>
+  <data key="d1">CSEGEN04</data>
+</node>
+<node id="AI Agents, Knowledge Graphs &amp; Multi-Step Reasoning">
+  <data key="d0">course</data>
+  <data key="d1">CSEGEN05</data>
+</node>
+<node id="LLM Fine-Tuning (LoRA/QLoRA), Alignment &amp; Evaluation">
+  <data key="d0">course</data>
+  <data key="d1">CSEGEN06</data>
+</node>
+<node id="Cloud Computing &amp; DevOps (Docker, AWS/GCP, CI/CD)">
+  <data key="d0">concept</data>
+  <data key="d1">CSEOPS00</data>
+</node>
+<node id="Data Science &amp; Analytics">
+  <data key="d0">concept</data>
+  <data key="d1">CSEDS00</data>
+</node>
+<node id="Python for Data Analysis &amp; Data Wrangling">
+  <data key="d0">course</data>
+  <data key="d1">CSEDS01</data>
+</node>
+<node id="Exploratory Data Analysis &amp; Data Visualization">
+  <data key="d0">course</data>
+  <data key="d1">CSEDS02</data>
+</node>
+<node id="Applied Statistics, Hypothesis Testing &amp; A/B Testing">
+  <data key="d0">course</data>
+  <data key="d1">CSEDS03</data>
+</node>
+<node id="SQL Analytics, Window Functions &amp; BI Dashboards">
+  <data key="d0">course</data>
+  <data key="d1">CSEDS04</data>
+</node>
+<node id="Predictive Modeling, Feature Engineering &amp; Storytelling">
+  <data key="d0">course</data>
+  <data key="d1">CSEDS05</data>
+</node>
+<node id="Full-Stack Web Development (React, Flask/FastAPI, SQL)">
+  <data key="d0">concept</data>
+  <data key="d1">CSEWEB00</data>
+</node>
+<node id="Modern HTML5, CSS3 &amp; Responsive UI Design">
+  <data key="d0">course</data>
+  <data key="d1">CSEWEB01</data>
+</node>
+<node id="JavaScript (ES6+), Async Programming &amp; DOM APIs">
+  <data key="d0">course</data>
+  <data key="d1">CSEWEB02</data>
+</node>
+<node id="Frontend Architecture with React, Hooks &amp; State Management">
+  <data key="d0">course</data>
+  <data key="d1">CSEWEB03</data>
+</node>
+<node id="Backend REST APIs with Flask &amp; FastAPI">
+  <data key="d0">course</data>
+  <data key="d1">CSEWEB04</data>
+</node>
+<node id="Relational Databases, SQL Modeling &amp; Authentication (JWT)">
+  <data key="d0">course</data>
+  <data key="d1">CSEWEB05</data>
+</node>
+<node id="Full-Stack Integration, Testing &amp; Production Deployment">
+  <data key="d0">course</data>
+  <data key="d1">CSEWEB06</data>
+</node>
+<node id="Linux Administration, Shell Scripting &amp; Git Workflows">
+  <data key="d0">course</data>
+  <data key="d1">CSEOPS01</data>
+</node>
+<node id="Containerization Fundamentals with Docker &amp; Compose">
+  <data key="d0">course</data>
+  <data key="d1">CSEOPS02</data>
+</node>
+<node id="Cloud Core Services on AWS &amp; Google Cloud (IAM, Compute, Storage)">
+  <data key="d0">course</data>
+  <data key="d1">CSEOPS03</data>
+</node>
+<node id="CI/CD Automation with GitHub Actions &amp; Automated Testing">
+  <data key="d0">course</data>
+  <data key="d1">CSEOPS04</data>
+</node>
+<node id="Kubernetes Orchestration &amp; Microservices Networking">
+  <data key="d0">course</data>
+  <data key="d1">CSEOPS05</data>
+</node>
+<node id="Infrastructure as Code (Terraform) &amp; Observability">
+  <data key="d0">course</data>
+  <data key="d1">CSEOPS06</data>
+</node>
+<node id="Data Structures, Algorithms &amp; Competitive Programming">
+  <data key="d0">concept</data>
+  <data key="d1">CSEDSA00</data>
+</node>
+<node id="Complexity Analysis, Arrays, Strings &amp; Hashing">
+  <data key="d0">course</data>
+  <data key="d1">CSEDSA01</data>
+</node>
+<node id="Recursion, Two Pointers, Sliding Window &amp; Binary Search">
+  <data key="d0">course</data>
+  <data key="d1">CSEDSA02</data>
+</node>
+<node id="Linked Lists, Stacks, Queues &amp; Monotonic Patterns">
+  <data key="d0">course</data>
+  <data key="d1">CSEDSA03</data>
+</node>
+<node id="Trees, Heaps, Tries &amp; Balanced Search Structures">
+  <data key="d0">course</data>
+  <data key="d1">CSEDSA04</data>
+</node>
+<node id="Graph Algorithms: BFS, DFS, Shortest Paths &amp; Union-Find">
+  <data key="d0">course</data>
+  <data key="d1">CSEDSA05</data>
+</node>
+<node id="Dynamic Programming, Greedy Proofs &amp; Bit Manipulation">
+  <data key="d0">course</data>
+  <data key="d1">CSEDSA06</data>
+</node>
+<node id="Cybersecurity &amp; Computer Networks">
+  <data key="d0">concept</data>
+  <data key="d1">CSESEC00</data>
+</node>
+<node id="Computer Networking: TCP/IP, DNS, HTTP &amp; Packet Analysis">
+  <data key="d0">course</data>
+  <data key="d1">CSESEC01</data>
+</node>
+<node id="Linux Security, Cryptography &amp; TLS/PKI Foundations">
+  <data key="d0">course</data>
+  <data key="d1">CSESEC02</data>
+</node>
+<node id="Web Application Security &amp; OWASP Top 10 Vulnerabilities">
+  <data key="d0">course</data>
+  <data key="d1">CSESEC03</data>
+</node>
+<node id="Network Security, Firewalls, VPNs &amp; Intrusion Detection">
+  <data key="d0">course</data>
+  <data key="d1">CSESEC04</data>
+</node>
+<node id="Penetration Testing, Threat Modeling &amp; Secure Architecture">
+  <data key="d0">course</data>
+  <data key="d1">CSESEC05</data>
+</node>
 <edge source="Introduction to Machine Learning" target="Machine Learning Crash Course (Foundation)">
   <data key="d2">prerequisite</data>
 </edge>
@@ -216,6 +432,153 @@
   <data key="d2">prerequisite</data>
 </edge>
 <edge source="Introduction to Generative AI Learning Path" target="Generative AI for Developers Learning Path">
+  <data key="d2">prerequisite</data>
+</edge>
+<edge source="Natural Language Processing (NLP) &amp; Transformers" target="Generative AI, LLMs &amp; RAG Engineering">
+  <data key="d2">prerequisite</data>
+</edge>
+<edge source="Python Text Processing, Regex &amp; Classical NLP" target="Word Embeddings: Word2Vec, GloVe &amp; FastText">
+  <data key="d2">prerequisite</data>
+</edge>
+<edge source="Word Embeddings: Word2Vec, GloVe &amp; FastText" target="Sequence Modeling with RNNs, LSTMs &amp; Attention">
+  <data key="d2">prerequisite</data>
+</edge>
+<edge source="Sequence Modeling with RNNs, LSTMs &amp; Attention" target="Transformer Architecture &amp; Self-Attention">
+  <data key="d2">prerequisite</data>
+</edge>
+<edge source="Transformer Architecture &amp; Self-Attention" target="Fine-Tuning BERT &amp; GPT with Hugging Face">
+  <data key="d2">prerequisite</data>
+</edge>
+<edge source="Fine-Tuning BERT &amp; GPT with Hugging Face" target="Production NLP Systems, Evaluation &amp; Inference">
+  <data key="d2">prerequisite</data>
+</edge>
+<edge source="Generative AI, LLMs &amp; RAG Engineering" target="Cloud Computing &amp; DevOps (Docker, AWS/GCP, CI/CD)">
+  <data key="d2">prerequisite</data>
+</edge>
+<edge source="Machine Learning &amp; Deep Learning" target="Natural Language Processing (NLP) &amp; Transformers">
+  <data key="d2">prerequisite</data>
+</edge>
+<edge source="Machine Learning &amp; Deep Learning" target="Generative AI, LLMs &amp; RAG Engineering">
+  <data key="d2">prerequisite</data>
+</edge>
+<edge source="Python Scientific Stack: NumPy, Pandas &amp; Matplotlib" target="Mathematics for ML: Linear Algebra, Calculus &amp; Probability">
+  <data key="d2">prerequisite</data>
+</edge>
+<edge source="Mathematics for ML: Linear Algebra, Calculus &amp; Probability" target="Supervised &amp; Unsupervised Classical ML Algorithms">
+  <data key="d2">prerequisite</data>
+</edge>
+<edge source="Supervised &amp; Unsupervised Classical ML Algorithms" target="Neural Networks, Backpropagation &amp; PyTorch">
+  <data key="d2">prerequisite</data>
+</edge>
+<edge source="Neural Networks, Backpropagation &amp; PyTorch" target="Convolutional Neural Networks &amp; Modern Architectures">
+  <data key="d2">prerequisite</data>
+</edge>
+<edge source="Convolutional Neural Networks &amp; Modern Architectures" target="Regularization, Hyperparameter Tuning &amp; ML Deployment">
+  <data key="d2">prerequisite</data>
+</edge>
+<edge source="Foundations of Large Language Models &amp; Tokenization" target="Structured Prompt Engineering &amp; Tool Calling">
+  <data key="d2">prerequisite</data>
+</edge>
+<edge source="Structured Prompt Engineering &amp; Tool Calling" target="Embeddings, Semantic Search &amp; Vector Databases">
+  <data key="d2">prerequisite</data>
+</edge>
+<edge source="Embeddings, Semantic Search &amp; Vector Databases" target="Retrieval-Augmented Generation (RAG) Pipelines">
+  <data key="d2">prerequisite</data>
+</edge>
+<edge source="Retrieval-Augmented Generation (RAG) Pipelines" target="AI Agents, Knowledge Graphs &amp; Multi-Step Reasoning">
+  <data key="d2">prerequisite</data>
+</edge>
+<edge source="AI Agents, Knowledge Graphs &amp; Multi-Step Reasoning" target="LLM Fine-Tuning (LoRA/QLoRA), Alignment &amp; Evaluation">
+  <data key="d2">prerequisite</data>
+</edge>
+<edge source="Cloud Computing &amp; DevOps (Docker, AWS/GCP, CI/CD)" target="Data Engineer - Google Cloud Big Data and Machine Learning Fundamentals">
+  <data key="d2">prerequisite</data>
+</edge>
+<edge source="Data Science &amp; Analytics" target="Machine Learning &amp; Deep Learning">
+  <data key="d2">prerequisite</data>
+</edge>
+<edge source="Python for Data Analysis &amp; Data Wrangling" target="Exploratory Data Analysis &amp; Data Visualization">
+  <data key="d2">prerequisite</data>
+</edge>
+<edge source="Exploratory Data Analysis &amp; Data Visualization" target="Applied Statistics, Hypothesis Testing &amp; A/B Testing">
+  <data key="d2">prerequisite</data>
+</edge>
+<edge source="Applied Statistics, Hypothesis Testing &amp; A/B Testing" target="SQL Analytics, Window Functions &amp; BI Dashboards">
+  <data key="d2">prerequisite</data>
+</edge>
+<edge source="SQL Analytics, Window Functions &amp; BI Dashboards" target="Predictive Modeling, Feature Engineering &amp; Storytelling">
+  <data key="d2">prerequisite</data>
+</edge>
+<edge source="Full-Stack Web Development (React, Flask/FastAPI, SQL)" target="Cloud Computing &amp; DevOps (Docker, AWS/GCP, CI/CD)">
+  <data key="d2">prerequisite</data>
+</edge>
+<edge source="Full-Stack Web Development (React, Flask/FastAPI, SQL)" target="Generative AI, LLMs &amp; RAG Engineering">
+  <data key="d2">prerequisite</data>
+</edge>
+<edge source="Modern HTML5, CSS3 &amp; Responsive UI Design" target="JavaScript (ES6+), Async Programming &amp; DOM APIs">
+  <data key="d2">prerequisite</data>
+</edge>
+<edge source="JavaScript (ES6+), Async Programming &amp; DOM APIs" target="Frontend Architecture with React, Hooks &amp; State Management">
+  <data key="d2">prerequisite</data>
+</edge>
+<edge source="Frontend Architecture with React, Hooks &amp; State Management" target="Backend REST APIs with Flask &amp; FastAPI">
+  <data key="d2">prerequisite</data>
+</edge>
+<edge source="Backend REST APIs with Flask &amp; FastAPI" target="Relational Databases, SQL Modeling &amp; Authentication (JWT)">
+  <data key="d2">prerequisite</data>
+</edge>
+<edge source="Relational Databases, SQL Modeling &amp; Authentication (JWT)" target="Full-Stack Integration, Testing &amp; Production Deployment">
+  <data key="d2">prerequisite</data>
+</edge>
+<edge source="Linux Administration, Shell Scripting &amp; Git Workflows" target="Containerization Fundamentals with Docker &amp; Compose">
+  <data key="d2">prerequisite</data>
+</edge>
+<edge source="Containerization Fundamentals with Docker &amp; Compose" target="Cloud Core Services on AWS &amp; Google Cloud (IAM, Compute, Storage)">
+  <data key="d2">prerequisite</data>
+</edge>
+<edge source="Cloud Core Services on AWS &amp; Google Cloud (IAM, Compute, Storage)" target="CI/CD Automation with GitHub Actions &amp; Automated Testing">
+  <data key="d2">prerequisite</data>
+</edge>
+<edge source="CI/CD Automation with GitHub Actions &amp; Automated Testing" target="Kubernetes Orchestration &amp; Microservices Networking">
+  <data key="d2">prerequisite</data>
+</edge>
+<edge source="Kubernetes Orchestration &amp; Microservices Networking" target="Infrastructure as Code (Terraform) &amp; Observability">
+  <data key="d2">prerequisite</data>
+</edge>
+<edge source="Data Structures, Algorithms &amp; Competitive Programming" target="Full-Stack Web Development (React, Flask/FastAPI, SQL)">
+  <data key="d2">prerequisite</data>
+</edge>
+<edge source="Data Structures, Algorithms &amp; Competitive Programming" target="Machine Learning &amp; Deep Learning">
+  <data key="d2">prerequisite</data>
+</edge>
+<edge source="Complexity Analysis, Arrays, Strings &amp; Hashing" target="Recursion, Two Pointers, Sliding Window &amp; Binary Search">
+  <data key="d2">prerequisite</data>
+</edge>
+<edge source="Recursion, Two Pointers, Sliding Window &amp; Binary Search" target="Linked Lists, Stacks, Queues &amp; Monotonic Patterns">
+  <data key="d2">prerequisite</data>
+</edge>
+<edge source="Linked Lists, Stacks, Queues &amp; Monotonic Patterns" target="Trees, Heaps, Tries &amp; Balanced Search Structures">
+  <data key="d2">prerequisite</data>
+</edge>
+<edge source="Trees, Heaps, Tries &amp; Balanced Search Structures" target="Graph Algorithms: BFS, DFS, Shortest Paths &amp; Union-Find">
+  <data key="d2">prerequisite</data>
+</edge>
+<edge source="Graph Algorithms: BFS, DFS, Shortest Paths &amp; Union-Find" target="Dynamic Programming, Greedy Proofs &amp; Bit Manipulation">
+  <data key="d2">prerequisite</data>
+</edge>
+<edge source="Cybersecurity &amp; Computer Networks" target="Cloud Computing &amp; DevOps (Docker, AWS/GCP, CI/CD)">
+  <data key="d2">prerequisite</data>
+</edge>
+<edge source="Computer Networking: TCP/IP, DNS, HTTP &amp; Packet Analysis" target="Linux Security, Cryptography &amp; TLS/PKI Foundations">
+  <data key="d2">prerequisite</data>
+</edge>
+<edge source="Linux Security, Cryptography &amp; TLS/PKI Foundations" target="Web Application Security &amp; OWASP Top 10 Vulnerabilities">
+  <data key="d2">prerequisite</data>
+</edge>
+<edge source="Web Application Security &amp; OWASP Top 10 Vulnerabilities" target="Network Security, Firewalls, VPNs &amp; Intrusion Detection">
+  <data key="d2">prerequisite</data>
+</edge>
+<edge source="Network Security, Firewalls, VPNs &amp; Intrusion Detection" target="Penetration Testing, Threat Modeling &amp; Secure Architecture">
   <data key="d2">prerequisite</data>
 </edge>
 </graph></graphml>

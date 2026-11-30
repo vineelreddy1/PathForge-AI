@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>AI Powered Learning Path Generator — Student Dashboard</title>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,400&family=DM+Sans:wght@300;400;500&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<title>PathForge AI — Student Roadmap Dashboard</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <link rel="stylesheet" href="/static/css/theme.css">
 <script>
   (function() {
@@ -20,7 +20,7 @@
   *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
 
   body {
-    font-family: 'DM Sans', sans-serif;
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
     background: var(--bg);
     color: var(--text);
     min-height: 100vh;
@@ -41,26 +41,49 @@
 
   /* NAV */
   nav {
-    position: relative; z-index: 10;
+    position: sticky; top: 0; z-index: 20;
     display: flex; align-items: center; justify-content: space-between;
-    padding: 18px 40px;
+    padding: 15px 36px;
     border-bottom: 1px solid var(--border);
-    background: var(--nav-bg, rgba(8,10,15,0.8));
-    backdrop-filter: blur(12px);
-    position: sticky; top: 0;
+    background: var(--nav-bg, rgba(8,10,15,0.85));
+    backdrop-filter: blur(14px);
   }
-  .logo { font-family: 'Playfair Display', serif; font-size: 20px; color: var(--heading); }
+  .logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 20px; color: var(--heading);
+    text-decoration: none;
+    display: flex; align-items: center; gap: 10px;
+  }
   .logo span { color: var(--accent); }
-  .nav-right { display: flex; align-items: center; gap: 14px; }
-  .nav-pill {
-    font-family: 'DM Mono', monospace; font-size: 11px;
-    color: var(--accent); background: var(--accent-light, rgba(79,140,255,0.1));
-    border: 1px solid var(--accent-light-border, rgba(79,140,255,0.2));
-    padding: 4px 12px; border-radius: 20px; letter-spacing: 0.06em;
+  .logo-badge {
+    font-family: 'DM Mono', monospace; font-size: 10px;
+    letter-spacing: 0.08em; text-transform: uppercase;
+    padding: 3px 8px; border-radius: 6px;
+    background: var(--accent-light); color: var(--accent);
+    border: 1px solid var(--accent-light-border);
   }
+  .nav-right { display: flex; align-items: center; gap: 12px; }
+  .view-switcher {
+    display: inline-flex;
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    padding: 3px;
+    gap: 2px;
+  }
+  .view-tab {
+    font-family: 'DM Mono', monospace; font-size: 11px;
+    padding: 5px 12px; border-radius: 999px;
+    text-decoration: none; color: var(--dim);
+    transition: all 0.2s;
+  }
+  .view-tab.active {
+    background: var(--accent); color: #fff; font-weight: 500;
+  }
+  .view-tab:hover:not(.active) { color: var(--text); }
   .nav-link {
     font-size: 13px; color: var(--dim); text-decoration: none;
-    transition: color 0.2s;
+    transition: color 0.2s; padding: 4px 8px;
   }
   .nav-link:hover { color: var(--text); }
 
@@ -68,7 +91,7 @@
   .layout {
     position: relative; z-index: 1;
     display: grid;
-    grid-template-columns: 1fr 360px;
+    grid-template-columns: 1fr 370px;
     gap: 0;
     flex: 1;
     min-height: 0;
@@ -76,39 +99,41 @@
 
   /* LEFT — MAIN CONTENT */
   .main {
-    padding: 40px;
+    padding: 32px 38px 48px;
     border-right: 1px solid var(--border);
     overflow-y: auto;
   }
 
   .section-label {
-    font-family: 'DM Mono', monospace; font-size: 10px;
+    font-family: 'DM Mono', monospace; font-size: 10.5px;
     color: var(--muted); letter-spacing: 0.12em;
-    text-transform: uppercase; margin-bottom: 20px;
+    text-transform: uppercase; margin-bottom: 14px;
   }
 
   /* GOAL INPUT */
   .goal-box {
     background: var(--surface);
     border: 1px solid var(--border2);
-    border-radius: 14px;
-    padding: 28px;
-    margin-bottom: 36px;
+    border-radius: 16px;
+    padding: 26px 28px;
+    margin-bottom: 28px;
     box-shadow: var(--card-shadow, none);
   }
   .goal-box h2 {
     font-family: 'Playfair Display', serif;
     font-size: 26px; color: var(--heading); margin-bottom: 6px;
   }
-  .goal-box p { font-size: 13.5px; color: var(--dim); margin-bottom: 20px; font-weight: 300; }
+  .goal-box p {
+    font-size: 13.5px; color: var(--dim); margin-bottom: 18px; line-height: 1.55;
+  }
   .input-row { display: flex; gap: 10px; }
   .goal-input {
     flex: 1;
     background: var(--surface2);
     border: 1px solid var(--border2);
-    border-radius: 8px;
+    border-radius: 10px;
     padding: 12px 16px;
-    font-family: 'DM Sans', sans-serif;
+    font-family: inherit;
     font-size: 14px;
     color: var(--text);
     outline: none;
@@ -116,186 +141,443 @@
   }
   .goal-input:focus {
     border-color: var(--accent);
-    box-shadow: 0 0 0 2px var(--input-focus-glow, rgba(79,140,255,0.15));
+    box-shadow: 0 0 0 3px var(--accent-glow, rgba(79,140,255,0.15));
   }
   .goal-input::placeholder { color: var(--muted); }
   .btn-generate {
-    background: var(--accent);
-    border: none; border-radius: 8px;
-    padding: 12px 24px;
-    font-family: 'DM Sans', sans-serif;
-    font-size: 14px; font-weight: 500;
+    background: linear-gradient(135deg, var(--accent), var(--accent-hover, #3b7ced));
+    border: none; border-radius: 10px;
+    padding: 12px 22px;
+    font-family: inherit;
+    font-size: 14px; font-weight: 600;
     color: #fff; cursor: pointer;
-    transition: opacity 0.2s, transform 0.15s, background-color 0.2s;
+    transition: opacity 0.2s, transform 0.15s, box-shadow 0.2s;
     white-space: nowrap;
+    box-shadow: 0 4px 14px var(--accent-glow, rgba(79,140,255,0.22));
   }
-  .btn-generate:hover { opacity: 0.9; transform: translateY(-1px); }
-  .btn-generate:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
+  .btn-generate:hover { opacity: 0.94; transform: translateY(-1px); }
+  .btn-generate:disabled { opacity: 0.55; cursor: not-allowed; transform: none; }
 
-  /* FALLBACK NOTICE */
+  /* QUICK GOALS */
+  .quick-goals-label {
+    font-family: 'DM Mono', monospace; font-size: 10px;
+    color: var(--muted); text-transform: uppercase; letter-spacing: 0.08em;
+    margin-top: 14px; margin-bottom: 8px;
+  }
+  .quick-goals { display: flex; gap: 8px; flex-wrap: wrap; }
+  .quick-btn {
+    font-family: 'DM Mono', monospace; font-size: 11px;
+    color: var(--dim); background: var(--surface2);
+    border: 1px solid var(--border); border-radius: 8px;
+    padding: 6px 11px; cursor: pointer;
+    transition: all 0.2s; letter-spacing: 0.02em;
+  }
+  .quick-btn:hover {
+    color: var(--accent);
+    border-color: var(--accent-light-border);
+    background: var(--accent-light);
+  }
+
+  /* FALLBACK & ERROR */
   .fallback-notice {
     display: none;
-    background: var(--accent3-light, rgba(251,191,36,0.08));
-    border: 1px solid var(--accent3-light-border, rgba(251,191,36,0.25));
+    background: var(--accent3-light);
+    border: 1px solid var(--accent3-light-border);
     border-radius: 10px;
     padding: 10px 16px;
     margin-bottom: 16px;
     font-family: 'DM Mono', monospace;
     font-size: 11.5px;
     color: var(--accent3);
-    letter-spacing: 0.03em;
   }
   .fallback-notice.visible { display: flex; align-items: center; gap: 8px; }
 
-  /* QUICK GOALS */
-  .quick-goals { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
-  .quick-btn {
-    font-family: 'DM Mono', monospace; font-size: 11px;
-    color: var(--dim); background: var(--surface2);
-    border: 1px solid var(--border); border-radius: 6px;
-    padding: 5px 12px; cursor: pointer;
-    transition: all 0.2s; letter-spacing: 0.04em;
+  .error-msg {
+    background: var(--accent4-light);
+    border: 1px solid var(--accent4-light-border);
+    border-radius: 10px; padding: 14px 18px;
+    font-size: 13.5px; color: var(--accent4);
+    display: none; margin-bottom: 16px;
   }
-  .quick-btn:hover { color: var(--accent); border-color: var(--accent-light-border, rgba(79,140,255,0.3)); }
+  .error-msg.visible { display: block; }
 
-  /* PATH STEPS */
+  /* PATH HEADER & PROGRESS BAR */
   .path-container { display: none; }
   .path-container.visible { display: block; }
 
+  .roadmap-summary-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 20px 22px;
+    margin-bottom: 18px;
+    box-shadow: var(--card-shadow, none);
+  }
   .path-header {
-    display: flex; align-items: center;
-    justify-content: space-between; margin-bottom: 20px;
+    display: flex; align-items: flex-start;
+    justify-content: space-between; gap: 14px;
+    flex-wrap: wrap; margin-bottom: 14px;
   }
   .path-title {
     font-family: 'Playfair Display', serif;
-    font-size: 20px; color: var(--heading);
+    font-size: 22px; color: var(--heading);
   }
-  .path-goal-tag {
+  .path-sub {
+    font-size: 12.5px; color: var(--dim); margin-top: 4px;
+  }
+  .intent-pills {
+    display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px;
+  }
+  .intent-pill {
     font-family: 'DM Mono', monospace; font-size: 11px;
-    color: var(--accent); background: var(--accent-light, rgba(79,140,255,0.1));
-    border: 1px solid var(--accent-light-border, rgba(79,140,255,0.2));
-    padding: 4px 12px; border-radius: 20px;
+    padding: 4px 10px; border-radius: 999px;
+    background: var(--surface2); border: 1px solid var(--border);
+    color: var(--dim);
+  }
+  .intent-pill.primary {
+    background: var(--accent-light); border-color: var(--accent-light-border);
+    color: var(--accent);
+  }
+  .intent-pill.level {
+    background: var(--accent2-light); border-color: var(--accent2-light-border);
+    color: var(--accent2);
   }
 
-  .steps-list { display: flex; flex-direction: column; gap: 12px; }
+  /* LIVE PROGRESS BAR */
+  .progress-header {
+    display: flex; justify-content: space-between; align-items: center;
+    margin-bottom: 8px; gap: 10px;
+  }
+  .progress-stats {
+    font-family: 'DM Mono', monospace; font-size: 11.5px; color: var(--text);
+  }
+  .progress-stats span { color: var(--accent2); font-weight: 500; }
+  .progress-reset {
+    font-family: 'DM Mono', monospace; font-size: 10.5px;
+    color: var(--muted); background: none; border: none; cursor: pointer;
+    text-decoration: underline;
+  }
+  .progress-reset:hover { color: var(--accent4); }
+  .roadmap-progress-track {
+    height: 8px; width: 100%;
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    overflow: hidden;
+  }
+  .roadmap-progress-fill {
+    height: 100%; width: 0%;
+    background: linear-gradient(90deg, var(--accent), var(--accent2));
+    border-radius: 999px;
+    transition: width 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  /* STEP CARDS */
+  .steps-list { display: flex; flex-direction: column; gap: 14px; }
 
   .step-card {
     background: var(--surface);
     border: 1px solid var(--border);
-    border-radius: 12px;
+    border-left: 3px solid var(--border2);
+    border-radius: 14px;
     overflow: hidden;
-    animation: slideIn 0.4s ease both;
+    animation: slideIn 0.35s ease both;
     box-shadow: var(--card-shadow, none);
+    transition: border-color 0.2s, box-shadow 0.2s, opacity 0.2s;
   }
-  @keyframes slideIn {
-    from { opacity: 0; transform: translateY(12px); }
-    to   { opacity: 1; transform: translateY(0); }
+  .step-card:hover {
+    border-color: var(--card-hover-border);
+    box-shadow: var(--card-shadow-hover, none);
   }
   .step-card.ai-path { border-left: 3px solid var(--accent); }
-  .step-card.module  { border-left: 3px solid var(--border2); }
+  .step-card.completed {
+    border-left: 3px solid var(--accent2);
+    background: var(--surface);
+  }
+  .step-card.completed .step-title {
+    color: var(--dim);
+    text-decoration: line-through;
+    text-decoration-color: var(--accent2-light-border);
+  }
+  @keyframes slideIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
 
   .step-main {
     display: flex; align-items: flex-start;
     gap: 16px; padding: 18px 20px;
+    cursor: pointer;
   }
   .step-num {
     flex-shrink: 0;
-    width: 32px; height: 32px;
-    border-radius: 8px;
+    width: 34px; height: 34px;
+    border-radius: 10px;
     background: var(--surface2);
     border: 1px solid var(--border2);
     display: flex; align-items: center; justify-content: center;
     font-family: 'DM Mono', monospace; font-size: 12px; color: var(--dim);
+    font-weight: 500;
   }
   .step-card.ai-path .step-num {
-    background: var(--accent-light, rgba(79,140,255,0.1));
-    border-color: var(--accent-light-border, rgba(79,140,255,0.2));
+    background: var(--accent-light);
+    border-color: var(--accent-light-border);
     color: var(--accent);
   }
+  .step-card.completed .step-num {
+    background: var(--accent2-light);
+    border-color: var(--accent2-light-border);
+    color: var(--accent2);
+  }
 
-  .step-info { flex: 1; }
+  .step-info { flex: 1; min-width: 0; }
+  .step-top-row {
+    display: flex; align-items: flex-start; justify-content: space-between;
+    gap: 12px;
+  }
+  .step-meta { display: flex; align-items: center; gap: 8px; margin-bottom: 6px; flex-wrap: wrap; }
   .step-type-badge {
     font-family: 'DM Mono', monospace; font-size: 10px;
     letter-spacing: 0.08em; text-transform: uppercase;
-    padding: 2px 8px; border-radius: 4px; margin-bottom: 6px;
+    padding: 2px 8px; border-radius: 5px;
     display: inline-block;
   }
   .badge-module {
-    background: var(--badge-default-bg, rgba(255,255,255,0.05));
-    color: var(--badge-default-text, var(--muted));
+    background: var(--badge-default-bg);
+    color: var(--badge-default-text);
   }
   .badge-ai {
-    background: var(--accent-light, rgba(79,140,255,0.12));
+    background: var(--accent-light);
     color: var(--accent);
   }
 
-  .step-title { font-size: 15px; font-weight: 500; color: var(--text); margin-bottom: 6px; }
-
-  /* Stage label row */
-  .step-meta { display: flex; align-items: center; gap: 8px; margin-bottom: 6px; flex-wrap: wrap; }
   .difficulty-badge {
     font-family: 'DM Mono', monospace; font-size: 10px;
     letter-spacing: 0.06em; text-transform: uppercase;
-    padding: 2px 8px; border-radius: 4px;
+    padding: 2px 8px; border-radius: 5px;
   }
-  .diff-beginner {
-    background: var(--accent2-light, rgba(165,243,192,0.1));
-    color: var(--accent2);
+  .diff-beginner { background: var(--accent2-light); color: var(--accent2); }
+  .diff-intermediate { background: var(--accent3-light); color: var(--accent3); }
+  .diff-advanced { background: var(--accent4-light); color: var(--accent4); }
+  .diff-default { background: var(--badge-default-bg); color: var(--badge-default-text); }
+
+  .step-title {
+    font-size: 15.5px; font-weight: 600; color: var(--heading);
+    margin-bottom: 6px; line-height: 1.4;
   }
-  .diff-intermediate {
-    background: var(--accent3-light, rgba(251,191,36,0.1));
-    color: var(--accent3);
-  }
-  .diff-advanced {
-    background: var(--accent4-light, rgba(248,113,113,0.1));
-    color: var(--accent4);
-  }
-  .diff-default {
-    background: var(--badge-default-bg, rgba(255,255,255,0.05));
-    color: var(--badge-default-text, var(--muted));
+  .step-skills {
+    font-size: 12px; color: var(--muted); margin-bottom: 10px; line-height: 1.45;
   }
 
-  /* Clickable course link */
+  /* COMPLETION CHECKBOX */
+  .complete-check-wrap {
+    display: inline-flex; align-items: center; gap: 6px;
+    font-family: 'DM Mono', monospace; font-size: 11px;
+    color: var(--dim);
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    padding: 5px 10px; border-radius: 8px;
+    cursor: pointer; flex-shrink: 0;
+    transition: all 0.2s;
+    user-select: none;
+  }
+  .complete-check-wrap:hover {
+    border-color: var(--accent2-light-border);
+    color: var(--text);
+  }
+  .complete-check-wrap input[type="checkbox"] {
+    accent-color: var(--accent2);
+    width: 14px; height: 14px; cursor: pointer;
+  }
+  .step-card.completed .complete-check-wrap {
+    background: var(--accent2-light);
+    border-color: var(--accent2-light-border);
+    color: var(--accent2);
+  }
+
+  .step-actions-row {
+    display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
+  }
   .course-link {
     font-family: 'DM Mono', monospace; font-size: 11px;
     color: var(--accent); text-decoration: none;
     display: inline-flex; align-items: center; gap: 4px;
-    border: 1px solid var(--accent-light-border, rgba(79,140,255,0.25));
-    background: var(--accent-light, rgba(79,140,255,0.07));
-    padding: 3px 10px; border-radius: 5px;
+    border: 1px solid var(--accent-light-border);
+    background: var(--accent-light);
+    padding: 4px 10px; border-radius: 6px;
     transition: background 0.2s, border-color 0.2s;
   }
-  .course-link:hover {
-    background: var(--accent-light, rgba(79,140,255,0.14));
-    border-color: var(--accent);
-  }
+  .course-link:hover { border-color: var(--accent); }
 
-  .why-btn {
+  .drawer-toggle-btn {
     font-family: 'DM Mono', monospace; font-size: 11px;
-    color: var(--accent2); background: none; border: none;
-    cursor: pointer; padding: 0; letter-spacing: 0.04em;
-    transition: opacity 0.2s;
-    display: flex; align-items: center; gap: 5px;
+    color: var(--accent2);
+    background: var(--accent2-light);
+    border: 1px solid var(--accent2-light-border);
+    border-radius: 6px;
+    padding: 4px 11px;
+    cursor: pointer;
+    display: inline-flex; align-items: center; gap: 6px;
+    transition: all 0.2s;
   }
-  .why-btn:hover { opacity: 0.75; }
-  .why-btn .arrow { transition: transform 0.2s; display: inline-block; }
-  .why-btn.open .arrow { transform: rotate(90deg); }
+  .drawer-toggle-btn:hover { opacity: 0.88; }
+  .drawer-toggle-btn .arrow { transition: transform 0.2s; display: inline-block; font-size: 9px; }
+  .drawer-toggle-btn.open .arrow { transform: rotate(90deg); }
 
-  .xai-panel {
+  /* INTERACTIVE STEP DRAWER */
+  .step-drawer {
     display: none;
-    padding: 14px 20px 16px;
     border-top: 1px solid var(--border);
     background: var(--xai-bg, rgba(165,243,192,0.03));
   }
-  .xai-panel.open { display: block; }
+  .step-drawer.open { display: block; }
+
+  .drawer-tabs {
+    display: flex;
+    gap: 4px;
+    padding: 10px 20px 0;
+    border-bottom: 1px solid var(--border);
+    background: var(--surface2);
+    overflow-x: auto;
+  }
+  .drawer-tab {
+    font-family: 'DM Mono', monospace; font-size: 11px;
+    color: var(--dim);
+    background: transparent;
+    border: none;
+    border-bottom: 2px solid transparent;
+    padding: 8px 14px 10px;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: color 0.2s, border-color 0.2s;
+  }
+  .drawer-tab:hover { color: var(--text); }
+  .drawer-tab.active {
+    color: var(--accent);
+    border-bottom-color: var(--accent);
+    font-weight: 500;
+  }
+
+  .drawer-body { padding: 18px 20px 20px; }
+  .drawer-pane { display: none; }
+  .drawer-pane.active { display: block; }
+
   .xai-label {
     font-family: 'DM Mono', monospace; font-size: 10px;
     color: var(--accent2); letter-spacing: 0.1em;
     text-transform: uppercase; margin-bottom: 8px;
-    opacity: 0.9;
   }
-  .xai-text { font-size: 13.5px; color: var(--dim); line-height: 1.65; font-weight: 300; }
-  .xai-loading { font-size: 13px; color: var(--muted); font-style: italic; }
+  .xai-text { font-size: 13.5px; color: var(--text); line-height: 1.65; }
+  .drawer-loading { font-size: 13px; color: var(--muted); font-style: italic; }
+
+  /* PRACTICE RESOURCES */
+  .practice-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 10px; margin-bottom: 18px;
+  }
+  .practice-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 12px 14px;
+    display: flex; flex-direction: column; gap: 6px;
+  }
+  .practice-platform {
+    font-family: 'DM Mono', monospace; font-size: 10px;
+    color: var(--accent); text-transform: uppercase; letter-spacing: 0.06em;
+  }
+  .practice-title { font-size: 13.5px; font-weight: 600; color: var(--heading); }
+  .practice-focus { font-size: 12px; color: var(--dim); line-height: 1.5; flex: 1; }
+  .practice-link {
+    font-family: 'DM Mono', monospace; font-size: 11px;
+    color: var(--accent2); text-decoration: none; align-self: flex-start;
+  }
+  .practice-link:hover { text-decoration: underline; }
+
+  /* MINI QUIZ */
+  .quiz-box {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 16px;
+  }
+  .quiz-header {
+    display: flex; justify-content: space-between; align-items: center;
+    margin-bottom: 14px;
+  }
+  .quiz-title {
+    font-family: 'DM Mono', monospace; font-size: 11px;
+    color: var(--accent2); text-transform: uppercase; letter-spacing: 0.08em;
+  }
+  .quiz-score {
+    font-family: 'DM Mono', monospace; font-size: 11px;
+    color: var(--dim); background: var(--surface2);
+    padding: 3px 10px; border-radius: 999px; border: 1px solid var(--border);
+  }
+  .quiz-question {
+    padding: 12px 0;
+    border-top: 1px solid var(--border);
+  }
+  .quiz-question:first-of-type { border-top: none; padding-top: 0; }
+  .quiz-q-text {
+    font-size: 13.5px; font-weight: 500; color: var(--heading);
+    margin-bottom: 10px; line-height: 1.45;
+  }
+  .quiz-options {
+    display: grid; grid-template-columns: 1fr; gap: 7px;
+  }
+  .quiz-opt {
+    text-align: left;
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 9px 12px;
+    font-family: inherit; font-size: 12.5px; color: var(--text);
+    cursor: pointer; transition: all 0.15s;
+  }
+  .quiz-opt:hover:not(:disabled) {
+    border-color: var(--accent);
+    background: var(--accent-light);
+  }
+  .quiz-opt.correct {
+    border-color: var(--accent2);
+    background: var(--accent2-light);
+    color: var(--accent2);
+    font-weight: 500;
+  }
+  .quiz-opt.wrong {
+    border-color: var(--accent4);
+    background: var(--accent4-light);
+    color: var(--accent4);
+  }
+  .quiz-expl {
+    margin-top: 8px; font-size: 12px; color: var(--dim);
+    background: var(--surface2); border-radius: 6px; padding: 8px 10px;
+    display: none; line-height: 1.5;
+  }
+  .quiz-expl.visible { display: block; }
+
+  /* PROJECTS */
+  .projects-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 12px;
+  }
+  .project-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 14px 16px;
+    display: flex; flex-direction: column; gap: 8px;
+  }
+  .project-title { font-size: 14px; font-weight: 600; color: var(--heading); }
+  .project-stack { display: flex; flex-wrap: wrap; gap: 5px; }
+  .stack-tag {
+    font-family: 'DM Mono', monospace; font-size: 10px;
+    padding: 2px 7px; border-radius: 5px;
+    background: var(--accent-light); color: var(--accent);
+    border: 1px solid var(--accent-light-border);
+  }
+  .project-outcome { font-size: 12.5px; color: var(--dim); line-height: 1.55; }
 
   /* SKELETON LOADER */
   .skeleton {
@@ -305,16 +587,6 @@
     border-radius: 6px; height: 14px; margin-bottom: 8px;
   }
   @keyframes shimmer { 0% { background-position: 200% 0; } 100% { background-position: -200% 0; } }
-
-  /* ERROR */
-  .error-msg {
-    background: var(--accent4-light, rgba(248,113,113,0.08));
-    border: 1px solid var(--accent4-light-border, rgba(248,113,113,0.2));
-    border-radius: 8px; padding: 14px 18px;
-    font-size: 13.5px; color: var(--accent4);
-    display: none;
-  }
-  .error-msg.visible { display: block; }
 
   /* RIGHT — CHAT */
   .chat-panel {
@@ -337,8 +609,8 @@
   .rag-badge {
     display: inline-flex; align-items: center; gap: 5px;
     font-family: 'DM Mono', monospace; font-size: 10px;
-    color: var(--accent2); background: var(--accent2-light, rgba(165,243,192,0.08));
-    border: 1px solid var(--accent2-light-border, rgba(165,243,192,0.2));
+    color: var(--accent2); background: var(--accent2-light);
+    border: 1px solid var(--accent2-light-border);
     padding: 3px 10px; border-radius: 20px; margin-top: 8px;
     letter-spacing: 0.06em;
   }
@@ -349,7 +621,7 @@
 
   .chat-messages {
     flex: 1; overflow-y: auto;
-    padding: 20px 20px;
+    padding: 20px;
     display: flex; flex-direction: column; gap: 14px;
     scroll-behavior: smooth;
     background: var(--bg);
@@ -367,8 +639,8 @@
 
   .msg.user {
     align-self: flex-end;
-    background: var(--user-msg-bg, rgba(79,140,255,0.12));
-    border: 1px solid var(--user-msg-border, rgba(79,140,255,0.2));
+    background: var(--user-msg-bg);
+    border: 1px solid var(--user-msg-border);
     border-radius: 12px 12px 4px 12px;
     padding: 10px 14px; color: var(--text);
   }
@@ -398,13 +670,13 @@
     flex: 1; background: var(--surface2);
     border: 1px solid var(--border2); border-radius: 8px;
     padding: 10px 14px;
-    font-family: 'DM Sans', sans-serif; font-size: 13.5px;
+    font-family: inherit; font-size: 13.5px;
     color: var(--text); outline: none; transition: border-color 0.2s, box-shadow 0.2s;
-    resize: none; height: 40px;
+    height: 40px;
   }
   .chat-input:focus {
     border-color: var(--accent);
-    box-shadow: 0 0 0 2px var(--input-focus-glow, rgba(79,140,255,0.15));
+    box-shadow: 0 0 0 2px var(--accent-glow);
   }
   .chat-input::placeholder { color: var(--muted); }
   .btn-send {
@@ -422,29 +694,36 @@
     font-family: 'DM Mono', monospace; letter-spacing: 0.03em;
   }
 
-  @media (max-width: 900px) {
-    nav { padding: 16px 20px; }
+  @media (max-width: 960px) {
+    nav { padding: 14px 18px; }
     .layout { grid-template-columns: 1fr; }
-    .chat-panel { height: 500px; position: static; border-top: 1px solid var(--border); }
-    .main { border-right: none; padding: 24px; }
+    .chat-panel { height: 480px; position: static; border-top: 1px solid var(--border); }
+    .main { border-right: none; padding: 22px; }
+    .input-row { flex-direction: column; }
   }
   @media (max-width: 640px) {
-    .nav-pill { display: none; }
+    .logo-badge { display: none; }
+    .step-top-row { flex-direction: column; }
   }
 </style>
 </head>
 <body>
 
 <nav>
-  <div class="logo">AI Powered <span>Learning Path</span></div>
+  <a href="/" class="logo">
+    PathForge <span>AI</span>
+    <span class="logo-badge">CSE · AI Studio</span>
+  </a>
   <div class="nav-right">
     <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme" title="Toggle theme">
       <span class="theme-toggle-icon">☀️</span>
       <span class="theme-toggle-text">Light</span>
     </button>
-    <span class="nav-pill">Student View</span>
-    <a href="/" class="nav-link">← Home</a>
-    <a href="/teacher" class="nav-link">Teacher →</a>
+    <div class="view-switcher">
+      <a href="/student" class="view-tab active">Student</a>
+      <a href="/teacher" class="view-tab">Educator</a>
+    </div>
+    <a href="/" class="nav-link">Home</a>
   </div>
 </nav>
 
@@ -453,36 +732,38 @@
   <!-- LEFT: MAIN CONTENT -->
   <div class="main">
 
-    <div class="section-label">Learning Path Generator</div>
+    <div class="section-label">Personalized CSE &amp; AI Roadmap</div>
 
     <!-- GOAL INPUT BOX -->
     <div class="goal-box">
-      <h2>What do you want to learn?</h2>
-      <p>Enter your learning goal and AI will generate a personalized roadmap with explanations for every step.</p>
+      <h2>Describe your goal in plain English</h2>
+      <p>Tell us your background and what you want to master. Gemini extracts your intent, maps it to a prerequisite-verified DAG curriculum, and equips every stage with practice labs, quizzes, and portfolio projects.</p>
       <div class="input-row">
         <input
           type="text"
           class="goal-input"
           id="goalInput"
-          placeholder="e.g. Machine Learning, Python, Data Science..."
+          placeholder="e.g. I am a 3rd year CSE student who knows basic Python and wants to learn NLP"
           onkeydown="if(event.key==='Enter') generatePath()"
         />
-        <select class="goal-input" id="diffInput" style="flex: 0 0 auto; width: 140px; cursor: pointer;">
+        <select class="goal-input" id="diffInput" style="flex: 0 0 auto; width: 145px; cursor: pointer;">
           <option value="All Levels" selected>All Levels</option>
           <option value="Beginner">Beginner</option>
           <option value="Intermediate">Intermediate</option>
           <option value="Advanced">Advanced</option>
         </select>
         <button class="btn-generate" onclick="generatePath()" id="generateBtn">
-          Generate Path
+          Generate Roadmap
         </button>
       </div>
+      <div class="quick-goals-label">Try a conversational prompt or track:</div>
       <div class="quick-goals">
-        <span class="quick-btn" onclick="setGoal('Machine Learning')">Machine Learning</span>
-        <span class="quick-btn" onclick="setGoal('Python')">Python</span>
-        <span class="quick-btn" onclick="setGoal('Data Science')">Data Science</span>
-        <span class="quick-btn" onclick="setGoal('Deep Learning')">Deep Learning</span>
-        <span class="quick-btn" onclick="setGoal('NLP')">NLP</span>
+        <span class="quick-btn" onclick="setGoal('I am a CSE student and I want to learn NLP')">CSE student → NLP</span>
+        <span class="quick-btn" onclick="setGoal('I want to build Generative AI & RAG apps')">Generative AI &amp; RAG</span>
+        <span class="quick-btn" onclick="setGoal('Full-Stack Web Development with React and FastAPI')">Full-Stack Web Dev</span>
+        <span class="quick-btn" onclick="setGoal('Data Structures and Algorithms for coding interviews')">DSA &amp; Competitive Prog</span>
+        <span class="quick-btn" onclick="setGoal('Cloud Computing & DevOps with Docker and Kubernetes')">Cloud &amp; DevOps</span>
+        <span class="quick-btn" onclick="setGoal('Cybersecurity & Computer Networks')">Cybersecurity</span>
       </div>
     </div>
 
@@ -497,10 +778,23 @@
 
     <!-- PATH OUTPUT -->
     <div class="path-container" id="pathContainer">
-      <div class="path-header">
-        <div class="path-title">Your Learning Roadmap</div>
-        <div class="path-goal-tag" id="pathGoalTag"></div>
+      <div class="roadmap-summary-card">
+        <div class="path-header">
+          <div>
+            <div class="path-title" id="pathDomainTitle">Your Learning Roadmap</div>
+            <div class="path-sub">Click any stage below to inspect AI rationale, practice exercises, a 3-question mini-quiz, and hands-on projects.</div>
+          </div>
+        </div>
+        <div class="intent-pills" id="intentPills"></div>
+        <div class="progress-header">
+          <div class="progress-stats" id="progressStats"><span>0 / 0</span> stages completed (0%)</div>
+          <button class="progress-reset" onclick="resetTrackProgress()" title="Clear completion checkboxes for this track">Reset progress</button>
+        </div>
+        <div class="roadmap-progress-track">
+          <div class="roadmap-progress-fill" id="progressFill"></div>
+        </div>
       </div>
+
       <div class="steps-list" id="stepsList"></div>
     </div>
 
@@ -509,15 +803,15 @@
   <!-- RIGHT: RAG CHAT -->
   <div class="chat-panel">
     <div class="chat-header">
-      <h3>Ask anything</h3>
-      <p>Questions answered from verified course content only</p>
+      <h3>Ask Textbook Tutor</h3>
+      <p>Questions answered strictly from verified course PDFs</p>
       <div class="rag-badge">RAG · Anti-hallucination active</div>
     </div>
 
     <div class="chat-messages" id="chatMessages">
       <div class="msg ai">
         <span class="verified-tag">✦ verified source</span>
-        Hi! Ask me anything about your courses. I only answer from verified textbooks and course materials — no made-up facts.
+        Hi! Ask me anything about your courses. I answer from verified textbooks and curriculum materials uploaded by your educators.
       </div>
     </div>
 
@@ -539,6 +833,66 @@
 </div>
 
 <script>
+  let currentRoadmapState = {
+    goal: '',
+    domain: '',
+    backgroundContext: '',
+    steps: []
+  };
+
+  function getProgressStorageKey(domain, title) {
+    return `lpg_completed::${domain}::${title}`;
+  }
+
+  function isStageCompleted(domain, title) {
+    try {
+      return localStorage.getItem(getProgressStorageKey(domain, title)) === '1';
+    } catch (e) {
+      return false;
+    }
+  }
+
+  function setStageCompleted(domain, title, checked) {
+    try {
+      const key = getProgressStorageKey(domain, title);
+      if (checked) localStorage.setItem(key, '1');
+      else localStorage.removeItem(key);
+    } catch (e) {}
+  }
+
+  function updateProgressBar() {
+    const domain = currentRoadmapState.domain;
+    const steps = currentRoadmapState.steps || [];
+    const total = steps.length;
+    const completedCount = steps.filter(s => isStageCompleted(domain, s.title)).length;
+    const pct = total > 0 ? Math.round((completedCount / total) * 100) : 0;
+
+    document.getElementById('progressStats').innerHTML =
+      `<span>${completedCount} / ${total}</span> stages completed (${pct}%)`;
+    document.getElementById('progressFill').style.width = `${pct}%`;
+  }
+
+  function resetTrackProgress() {
+    const domain = currentRoadmapState.domain;
+    (currentRoadmapState.steps || []).forEach(s => setStageCompleted(domain, s.title, false));
+    document.querySelectorAll('.step-card').forEach(card => {
+      card.classList.remove('completed');
+      const cb = card.querySelector('.stage-complete-cb');
+      if (cb) cb.checked = false;
+    });
+    updateProgressBar();
+  }
+
+  function toggleStageComplete(cb, event) {
+    event.stopPropagation();
+    const card = cb.closest('.step-card');
+    const title = card.dataset.course;
+    const domain = currentRoadmapState.domain;
+    setStageCompleted(domain, title, cb.checked);
+    card.classList.toggle('completed', cb.checked);
+    updateProgressBar();
+  }
+
   function setGoal(val) {
     document.getElementById('goalInput').value = val;
     generatePath();
@@ -559,18 +913,16 @@
     btn.textContent = 'Generating...';
     errorMsg.classList.remove('visible');
     pathContainer.classList.remove('visible');
-
-    // Hide fallback notice on new search
     document.getElementById('fallbackNotice').classList.remove('visible');
 
-    // Show skeleton
+    // Skeleton loader
     stepsList.innerHTML = [1,2,3,4].map(() => `
-      <div class="step-card module">
+      <div class="step-card">
         <div class="step-main">
           <div class="step-num">·</div>
           <div style="flex:1">
-            <div class="skeleton" style="width:60px;height:10px"></div>
-            <div class="skeleton" style="width:80%;height:14px;margin-top:8px"></div>
+            <div class="skeleton" style="width:90px;height:10px"></div>
+            <div class="skeleton" style="width:75%;height:16px;margin-top:8px"></div>
           </div>
         </div>
       </div>
@@ -592,11 +944,22 @@
         return;
       }
 
-      // Store goal for lazy XAI calls
-      document.getElementById('pathContainer').dataset.goal = goal;
-      document.getElementById('pathGoalTag').textContent = goal;
+      const intent = data.parsed_intent || {};
+      currentRoadmapState = {
+        goal,
+        domain: data.domain,
+        backgroundContext: intent.background_context || '',
+        steps: data.path || []
+      };
 
-      // Show fallback notice if difficulty was widened
+      document.getElementById('pathDomainTitle').textContent = data.domain || 'Your Learning Roadmap';
+      const pillsEl = document.getElementById('intentPills');
+      pillsEl.innerHTML = `
+        <span class="intent-pill primary">Track: ${escHtml(data.domain)}</span>
+        <span class="intent-pill level">Level: ${escHtml(intent.current_skill_level || difficulty)}</span>
+        ${intent.background_context ? `<span class="intent-pill">Profile: ${escHtml(intent.background_context)}</span>` : ''}
+      `;
+
       const notice = document.getElementById('fallbackNotice');
       if (data.difficulty_fallback) {
         document.getElementById('fallbackText').textContent = data.fallback_reason;
@@ -605,7 +968,8 @@
         notice.classList.remove('visible');
       }
 
-      renderPath(data.path);
+      renderPath(data.path || []);
+      updateProgressBar();
 
     } catch (e) {
       errorMsg.textContent = 'Could not connect to server. Make sure Flask is running.';
@@ -613,7 +977,7 @@
       pathContainer.classList.remove('visible');
     } finally {
       btn.disabled = false;
-      btn.textContent = 'Generate Path';
+      btn.textContent = 'Generate Roadmap';
     }
   }
 
@@ -629,6 +993,7 @@
   function renderPath(steps) {
     const list = document.getElementById('stepsList');
     list.innerHTML = '';
+    const domain = currentRoadmapState.domain;
 
     steps.forEach((step, i) => {
       const isAI = step.type === 'AI-Path';
@@ -636,87 +1001,222 @@
       const diffClass = getDiffClass(step.difficulty);
       const diffLabel = step.difficulty || 'All Levels';
       const stageLabel = `Stage ${step.step}`;
+      const completed = isStageCompleted(domain, step.title);
 
       const card = document.createElement('div');
-      card.className = `step-card ${isAI ? 'ai-path' : 'module'}`;
-      card.style.animationDelay = `${i * 0.08}s`;
+      card.className = `step-card ${isAI ? 'ai-path' : 'module'} ${completed ? 'completed' : ''}`;
+      card.style.animationDelay = `${i * 0.06}s`;
+      card.dataset.course = step.title;
+      card.dataset.skills = step.skills_covered || '';
+      card.dataset.loaded = 'false';
 
       card.innerHTML = `
-        <div class="step-main">
+        <div class="step-main" onclick="toggleStepDrawer(this.closest('.step-card'))">
           <div class="step-num">${step.step}</div>
           <div class="step-info">
-            <div class="step-meta">
-              <span class="step-type-badge ${isAI ? 'badge-ai' : 'badge-module'}">
-                ${isAI ? '✦ AI Recommended' : stageLabel}
-              </span>
-              <span class="difficulty-badge ${diffClass}">${escHtml(diffLabel)}</span>
+            <div class="step-top-row">
+              <div>
+                <div class="step-meta">
+                  <span class="step-type-badge ${isAI ? 'badge-ai' : 'badge-module'}">
+                    ${isAI ? '✦ Next Recommended Track' : stageLabel}
+                  </span>
+                  <span class="difficulty-badge ${diffClass}">${escHtml(diffLabel)}</span>
+                </div>
+                <div class="step-title">${escHtml(step.title)}</div>
+              </div>
+              <label class="complete-check-wrap" onclick="event.stopPropagation()">
+                <input type="checkbox" class="stage-complete-cb" ${completed ? 'checked' : ''} onchange="toggleStageComplete(this, event)">
+                <span>Mark as Completed</span>
+              </label>
             </div>
-            <div class="step-title">${escHtml(step.title)}</div>
-            <div style="display:flex;align-items:center;gap:10px;margin-top:6px;flex-wrap:wrap">
+            ${step.skills_covered ? `<div class="step-skills">Key skills: ${escHtml(step.skills_covered)}</div>` : ''}
+            <div class="step-actions-row">
               ${hasUrl ? `
-                <a href="${escHtml(step.url)}" target="_blank" rel="noopener" class="course-link">
-                  ↗ Open Course
+                <a href="${escHtml(step.url)}" target="_blank" rel="noopener" class="course-link" onclick="event.stopPropagation()">
+                  ↗ Open Resource
                 </a>
               ` : ''}
-              <button class="why-btn" data-course="${step.title.replace(/"/g, '&quot;')}" data-loaded="false" onclick="fetchXAI(this)">
-                <span class="arrow">&#9658;</span> Why this module?
+              <button type="button" class="drawer-toggle-btn" onclick="event.stopPropagation(); toggleStepDrawer(this.closest('.step-card'))">
+                <span class="arrow">&#9658;</span> Practice, Quiz &amp; Projects
               </button>
             </div>
           </div>
         </div>
-        <div class="xai-panel">
-          <div class="xai-label">✦ AI Explanation</div>
-          <div class="xai-text" style="color:var(--muted);font-style:italic">Click to load explanation...</div>
+
+        <div class="step-drawer">
+          <div class="drawer-tabs">
+            <button type="button" class="drawer-tab active" data-tab="why" onclick="switchDrawerTab(this, 'why')">Why This Module</button>
+            <button type="button" class="drawer-tab" data-tab="practice" onclick="switchDrawerTab(this, 'practice')">Where to Practice &amp; Mini-Quiz</button>
+            <button type="button" class="drawer-tab" data-tab="projects" onclick="switchDrawerTab(this, 'projects')">Hands-On Mini-Projects</button>
+          </div>
+          <div class="drawer-body">
+            <div class="drawer-pane active" data-pane="why">
+              <div class="xai-label">✦ Personalized Rationale</div>
+              <div class="xai-text drawer-loading">Loading module rationale...</div>
+            </div>
+            <div class="drawer-pane" data-pane="practice">
+              <div class="practice-container drawer-loading">Loading practice resources and mini-quiz...</div>
+            </div>
+            <div class="drawer-pane" data-pane="projects">
+              <div class="projects-container drawer-loading">Loading hands-on mini-projects...</div>
+            </div>
+          </div>
         </div>
       `;
       list.appendChild(card);
     });
   }
 
-  async function fetchXAI(btn) {
-    const courseName = btn.dataset.course;
-    const panel = btn.closest('.step-card').querySelector('.xai-panel');
-    const textEl = panel.querySelector('.xai-text');
+  function switchDrawerTab(tabBtn, tabName) {
+    const drawer = tabBtn.closest('.step-drawer');
+    drawer.querySelectorAll('.drawer-tab').forEach(b => b.classList.toggle('active', b === tabBtn));
+    drawer.querySelectorAll('.drawer-pane').forEach(p => {
+      p.classList.toggle('active', p.dataset.pane === tabName);
+    });
+  }
 
-    // Toggle close if already open
-    if (panel.classList.contains('open')) {
-      panel.classList.remove('open');
-      btn.classList.remove('open');
+  async function toggleStepDrawer(card) {
+    const drawer = card.querySelector('.step-drawer');
+    const toggleBtn = card.querySelector('.drawer-toggle-btn');
+
+    if (drawer.classList.contains('open')) {
+      drawer.classList.remove('open');
+      toggleBtn.classList.remove('open');
       return;
     }
 
-    panel.classList.add('open');
-    btn.classList.add('open');
+    drawer.classList.add('open');
+    toggleBtn.classList.add('open');
 
-    // Only fetch once
-    if (btn.dataset.loaded === 'true') return;
+    if (card.dataset.loaded === 'true') return;
+    card.dataset.loaded = 'loading';
 
-    const goal = document.getElementById('pathContainer').dataset.goal || '';
-    textEl.textContent = 'Loading explanation...';
-    textEl.style.fontStyle = 'italic';
-    textEl.style.color = 'var(--muted)';
+    const courseName = card.dataset.course;
+    const skillsCovered = card.dataset.skills || '';
+    const goal = currentRoadmapState.goal;
+    const backgroundContext = currentRoadmapState.backgroundContext;
+
+    const xaiEl = card.querySelector('.xai-text');
+    const practiceEl = card.querySelector('.practice-container');
+    const projectsEl = card.querySelector('.projects-container');
 
     try {
-      const res = await fetch('/api/explain_step', {
-        method: 'POST',
-        headers: {'Content-Type': 'application/json'},
-        body: JSON.stringify({course_name: courseName, user_goal: goal})
-      });
-      const data = await res.json();
-      textEl.textContent = data.explanation || 'No explanation available.';
-      textEl.style.fontStyle = 'normal';
-      textEl.style.color = 'var(--text)';
-      btn.dataset.loaded = 'true';
-    } catch(e) {
-      textEl.textContent = 'Could not load explanation.';
-      textEl.style.fontStyle = 'normal';
+      const [xaiRes, actionsRes] = await Promise.all([
+        fetch('/api/explain_step', {
+          method: 'POST',
+          headers: {'Content-Type': 'application/json'},
+          body: JSON.stringify({
+            course_name: courseName,
+            user_goal: goal,
+            background_context: backgroundContext
+          })
+        }),
+        fetch('/api/module_actions', {
+          method: 'POST',
+          headers: {'Content-Type': 'application/json'},
+          body: JSON.stringify({
+            course_name: courseName,
+            user_goal: goal,
+            background_context: backgroundContext,
+            skills_covered: skillsCovered
+          })
+        })
+      ]);
+
+      const xaiData = await xaiRes.json();
+      xaiEl.classList.remove('drawer-loading');
+      xaiEl.textContent = xaiData.explanation || 'No explanation available.';
+
+      const actionsData = await actionsRes.json();
+      const actions = actionsData.actions || {};
+      renderPracticeAndQuiz(practiceEl, actions.practice_resources || [], actions.quiz || []);
+      renderProjects(projectsEl, actions.projects || []);
+      card.dataset.loaded = 'true';
+    } catch (e) {
+      xaiEl.textContent = 'Could not load module details.';
+      practiceEl.textContent = 'Could not load practice resources.';
+      projectsEl.textContent = 'Could not load project ideas.';
+      card.dataset.loaded = 'false';
     }
   }
 
-  function toggleXAI(btn) {
-    btn.classList.toggle('open');
-    const panel = btn.closest('.step-card').querySelector('.xai-panel');
-    panel.classList.toggle('open');
+  function renderPracticeAndQuiz(container, resources, quiz) {
+    container.classList.remove('drawer-loading');
+    const resourcesHtml = resources.map(r => `
+      <div class="practice-card">
+        <div class="practice-platform">${escHtml(r.platform || 'Practice')}</div>
+        <div class="practice-title">${escHtml(r.title || 'Practice Exercise')}</div>
+        <div class="practice-focus">${escHtml(r.focus || '')}</div>
+        ${r.url ? `<a href="${escHtml(r.url)}" target="_blank" rel="noopener" class="practice-link">↗ Open Practice</a>` : ''}
+      </div>
+    `).join('');
+
+    const quizHtml = quiz.map((q, qIdx) => `
+      <div class="quiz-question" data-correct="${q.correct_index}" data-answered="false">
+        <div class="quiz-q-text">Q${qIdx + 1}. ${escHtml(q.question)}</div>
+        <div class="quiz-options">
+          ${(q.options || []).map((opt, optIdx) => `
+            <button type="button" class="quiz-opt" onclick="answerQuiz(this, ${optIdx})">
+              ${String.fromCharCode(65 + optIdx)}. ${escHtml(opt)}
+            </button>
+          `).join('')}
+        </div>
+        <div class="quiz-expl">${escHtml(q.explanation || '')}</div>
+      </div>
+    `).join('');
+
+    container.innerHTML = `
+      <div class="xai-label" style="margin-bottom:10px">Where to Practice</div>
+      <div class="practice-grid">${resourcesHtml}</div>
+      <div class="quiz-box" data-score="0" data-total="${quiz.length}">
+        <div class="quiz-header">
+          <span class="quiz-title">✦ 3-Question Knowledge Check</span>
+          <span class="quiz-score">Score: 0 / ${quiz.length}</span>
+        </div>
+        ${quizHtml}
+      </div>
+    `;
+  }
+
+  function answerQuiz(btn, chosenIdx) {
+    const qWrap = btn.closest('.quiz-question');
+    if (qWrap.dataset.answered === 'true') return;
+    qWrap.dataset.answered = 'true';
+
+    const correctIdx = parseInt(qWrap.dataset.correct, 10);
+    const buttons = qWrap.querySelectorAll('.quiz-opt');
+    buttons.forEach((b, idx) => {
+      b.disabled = true;
+      if (idx === correctIdx) b.classList.add('correct');
+      else if (idx === chosenIdx) b.classList.add('wrong');
+    });
+
+    qWrap.querySelector('.quiz-expl').classList.add('visible');
+
+    if (chosenIdx === correctIdx) {
+      const box = qWrap.closest('.quiz-box');
+      const nextScore = parseInt(box.dataset.score, 10) + 1;
+      box.dataset.score = String(nextScore);
+      box.querySelector('.quiz-score').textContent = `Score: ${nextScore} / ${box.dataset.total}`;
+    }
+  }
+
+  function renderProjects(container, projects) {
+    container.classList.remove('drawer-loading');
+    container.innerHTML = `
+      <div class="xai-label" style="margin-bottom:10px">Portfolio Mini-Projects to Build</div>
+      <div class="projects-grid">
+        ${projects.map(p => `
+          <div class="project-card">
+            <div class="project-title">${escHtml(p.title || 'Hands-On Project')}</div>
+            <div class="project-stack">
+              ${(p.tech_stack || []).map(t => `<span class="stack-tag">${escHtml(t)}</span>`).join('')}
+            </div>
+            <div class="project-outcome">${escHtml(p.expected_outcome || '')}</div>
+          </div>
+        `).join('')}
+      </div>
+    `;
   }
 
   async function sendChat() {

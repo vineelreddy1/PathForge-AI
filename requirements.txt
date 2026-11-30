@@ -11,3 +11,5 @@ pandas
 matplotlib
 python-docx
 werkzeug
+gunicorn
+certifi

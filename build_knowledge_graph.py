@@ -1,26 +1,18 @@
 import os
 from dotenv import load_dotenv
-import mysql.connector
 import networkx as nx
 from google import genai
 import json
 import time
+from db_config import get_db_connection
 
 load_dotenv()
-
-# --- CONFIGURATION ---
-DB_CONFIG = {
-    'host': 'localhost',
-    'user': 'root',
-    'password': os.getenv('DB_PASSWORD'),
-    'database': 'learning_path_generator'
-}
 
 GOOGLE_API_KEY = os.getenv("GOOGLE_API_KEY")
 client = genai.Client(api_key=GOOGLE_API_KEY)
 
 def fetch_modules_from_db():
-    conn = mysql.connector.connect(**DB_CONFIG)
+    conn = get_db_connection()
     cursor = conn.cursor(dictionary=True)
     query = "SELECT module_code, module_name, prerequisites FROM LearningModules"
     cursor.execute(query)

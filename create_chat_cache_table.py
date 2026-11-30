@@ -1,16 +1,6 @@
-import os
-from dotenv import load_dotenv
-load_dotenv()
-import mysql.connector
+from db_config import get_db_connection
 
-DB_CONFIG = {
-    'host': 'localhost',
-    'user': 'root',
-    'password': os.getenv('DB_PASSWORD'),
-    'database': 'learning_path_generator'
-}
-
-conn = mysql.connector.connect(**DB_CONFIG)
+conn = get_db_connection()
 cursor = conn.cursor()
 
 cursor.execute("""

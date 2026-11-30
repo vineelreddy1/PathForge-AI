@@ -1,0 +1,24 @@
+course_title,course_difficulty,course_organization
+Python Programming Fundamentals for AI,Easy,Coursera / Google Cloud / DeepLearning.AI
+Data Manipulation with Pandas & NumPy,Easy,Coursera / Google Cloud / DeepLearning.AI
+Linear Algebra & Probability for ML,Medium,Coursera / Google Cloud / DeepLearning.AI
+Supervised Learning: Regression & Classification,Medium,Coursera / Google Cloud / DeepLearning.AI
+"Unsupervised Learning, Clustering & Recommenders",Hard,Coursera / Google Cloud / DeepLearning.AI
+Exploratory Data Analysis & Visualization,Easy,Coursera / Google Cloud / DeepLearning.AI
+Feature Engineering & Data Preparation,Medium,Coursera / Google Cloud / DeepLearning.AI
+Applied Machine Learning Models & Evaluation,Medium,Coursera / Google Cloud / DeepLearning.AI
+End-to-End Data Science Capstone,Hard,Coursera / Google Cloud / DeepLearning.AI
+Neural Networks and Deep Learning,Easy,Coursera / Google Cloud / DeepLearning.AI
+Convolutional Neural Networks for Computer Vision,Medium,Coursera / Google Cloud / DeepLearning.AI
+Natural Language Processing & Sequence Models,Medium,Coursera / Google Cloud / DeepLearning.AI
+Transformers & PyTorch Production Architectures,Hard,Coursera / Google Cloud / DeepLearning.AI
+Introduction to Generative AI & Foundation Models,Easy,Coursera / Google Cloud / DeepLearning.AI
+Prompt Engineering & In-Context Learning,Easy,Coursera / Google Cloud / DeepLearning.AI
+Retrieval-Augmented Generation (RAG) & Vector DBs,Medium,Coursera / Google Cloud / DeepLearning.AI
+Fine-Tuning LLMs & RLHF Alignment,Hard,Coursera / Google Cloud / DeepLearning.AI
+Building LLM APIs with Gemini & LangChain,Easy,Coursera / Google Cloud / DeepLearning.AI
+Agentic Workflows & Knowledge Graph Grounding,Medium,Coursera / Google Cloud / DeepLearning.AI
+Evaluating & Deploying Production RAG Systems,Hard,Coursera / Google Cloud / DeepLearning.AI
+Relational Databases & Advanced SQL,Easy,Coursera / Google Cloud / DeepLearning.AI
+Batch & Streaming ETL Data Pipelines,Medium,Coursera / Google Cloud / DeepLearning.AI
+Cloud Data Warehousing with BigQuery & Spark,Hard,Coursera / Google Cloud / DeepLearning.AI

@@ -38,5 +38,12 @@ for index, row in df.iterrows():
     metadatas.append({"title": title, "difficulty": level,"type": "course" })
     ids.append(str(index))
 
-collection.add(documents=documents, metadatas=metadatas, ids=ids)
-print(f"Done! {len(documents)} courses embedded into ChromaDB.")
+batch_size = 100
+for start in range(0, len(documents), batch_size):
+    end = start + batch_size
+    collection.upsert(
+        documents=documents[start:end],
+        metadatas=metadatas[start:end],
+        ids=ids[start:end],
+    )
+print(f"Done! {len(documents)} courses embedded into ChromaDB (total vectors: {collection.count()}).")

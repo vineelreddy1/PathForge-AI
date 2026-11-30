@@ -1,15 +1,4 @@
-import os
-from dotenv import load_dotenv
-load_dotenv()
-import mysql.connector
-
-# Ensure this matches your database credentials
-DB_CONFIG = {
-    'host': 'localhost',
-    'user': 'root',
-    'password': os.getenv('DB_PASSWORD'),
-    'database': 'learning_path_generator'
-}
+from db_config import get_db_connection
 
 # A logical map mapping the course code to its ACTUAL prerequisite course name
 prereq_updates = {
@@ -23,7 +12,7 @@ prereq_updates = {
 
 def fix_database():
     try:
-        conn = mysql.connector.connect(**DB_CONFIG)
+        conn = get_db_connection()
         cursor = conn.cursor()
         
         print("Fixing prerequisite data in MySQL...")

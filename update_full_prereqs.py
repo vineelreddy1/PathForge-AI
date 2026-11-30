@@ -1,18 +1,8 @@
-import os
-from dotenv import load_dotenv
-load_dotenv()
-import mysql.connector
 import re
-
-DB_CONFIG = {
-    'host': 'localhost',
-    'user': 'root',
-    'password': os.getenv('DB_PASSWORD'),
-    'database': 'learning_path_generator'
-}
+from db_config import get_db_connection
 
 def update_prereqs():
-    conn = mysql.connector.connect(**DB_CONFIG)
+    conn = get_db_connection()
     cursor = conn.cursor(dictionary=True)
     
     # 1. First, fetch all modules
