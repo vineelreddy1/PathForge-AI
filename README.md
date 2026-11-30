@@ -74,7 +74,7 @@ Full step-by-step deployment instructions are in [DEPLOYMENT.md](DEPLOYMENT.md):
 2. **Database (TiDB Cloud Starter)**: Create/open your TiDB cluster, copy `DB_HOST`, `DB_PORT` (`4000`), `DB_USER`, and `DB_PASSWORD`, and set `DB_NAME=learning_path_generator` (do not use `sys`). TLS is auto-enabled via `certifi`, and `init_cloud_db()` automatically creates all 5 tables and seeds all 8 CSE/AI tracks on first boot.
 3. **Web Service (Render)**: Connect the GitHub repo as a **Blueprint** (`render.yaml`) or Python Web Service:
    - **Build Command**: `pip install -r requirements.txt && python setup_vectordb.py`
-   - **Start Command**: `gunicorn app:app --bind 0.0.0.0:$PORT --workers 1 --threads 4 --timeout 120`
+   - **Start Command**: `gunicorn app:app --bind 0.0.0.0:$PORT --workers 1 --threads 2 --timeout 120`
    - **Environment Variables**: `GOOGLE_API_KEY`, `DB_HOST`, `DB_PORT`, `DB_USER`, `DB_PASSWORD`, `DB_NAME`
 
 ## License

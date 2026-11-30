@@ -1,11 +1,22 @@
 import pandas as pd
 import chromadb
-from chromadb.utils.embedding_functions import SentenceTransformerEmbeddingFunction
+from chromadb.utils.embedding_functions import DefaultEmbeddingFunction
 import os
 
-# 1. Initialize ChromaDB with LOCAL embedding function (matches app.py)
-local_ef = SentenceTransformerEmbeddingFunction(model_name="all-MiniLM-L6-v2")
+# 1. Initialize ChromaDB with lightweight ONNX embedding function (no PyTorch/CUDA)
+local_ef = DefaultEmbeddingFunction()
 chroma_client = chromadb.PersistentClient(path="./chroma_db_data")
+
+# Recreate collection if it was previously bound to heavy sentence_transformer config
+try:
+    existing_col = chroma_client.get_collection(name="course_descriptions")
+    col_cfg = getattr(existing_col, "_model", None)
+    cfg_str = str(getattr(existing_col, "configuration_json", "") or "")
+    if "sentence_transformer" in cfg_str:
+        chroma_client.delete_collection(name="course_descriptions")
+except Exception:
+    pass
+
 collection = chroma_client.get_or_create_collection(
     name="course_descriptions",
     embedding_function=local_ef

@@ -7,7 +7,7 @@ from flask import Flask, render_template, request, jsonify
 import mysql.connector
 import networkx as nx
 import chromadb
-from chromadb.utils.embedding_functions import SentenceTransformerEmbeddingFunction
+from chromadb.utils.embedding_functions import DefaultEmbeddingFunction
 from dotenv import load_dotenv
 from google import genai as google_genai
 from google.genai import types
@@ -31,9 +31,9 @@ except nx.NetworkXUnfeasible:
     TOPO_ORDER = {}
 print(f"Graph Loaded: {len(G.nodes)} nodes, {len(G.edges)} edges.")
 
-# Load ChromaDB with LOCAL embedding function (no API calls for embeddings)
-print("Loading local embedding model for ChromaDB...")
-local_ef = SentenceTransformerEmbeddingFunction(model_name="all-MiniLM-L6-v2")
+# Load ChromaDB with lightweight ONNX embedding function (no PyTorch/CUDA RAM overhead)
+print("Loading local ONNX embedding model for ChromaDB...")
+local_ef = DefaultEmbeddingFunction()
 chroma_client = chromadb.PersistentClient(path="./chroma_db_data")
 collection = chroma_client.get_or_create_collection(
     name="course_descriptions",

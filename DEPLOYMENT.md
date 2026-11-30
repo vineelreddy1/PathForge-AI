@@ -61,7 +61,7 @@ git push -u origin main
 2. Set:
    - **Runtime**: `Python 3` (uses `.python-version` = `3.11.9`)
    - **Build Command**: `pip install -r requirements.txt && python setup_vectordb.py`
-   - **Start Command**: `gunicorn app:app --bind 0.0.0.0:$PORT --workers 1 --threads 4 --timeout 120`
+   - **Start Command**: `gunicorn app:app --bind 0.0.0.0:$PORT --workers 1 --threads 2 --timeout 120`
 3. Add the 6 environment variables from the table above under **Environment** and click **Deploy Web Service**.
 
 > [!NOTE]

@@ -4,7 +4,6 @@ mysql-connector-python
 networkx
 pyvis
 chromadb
-sentence-transformers
 google-genai
 pypdf
 pandas
