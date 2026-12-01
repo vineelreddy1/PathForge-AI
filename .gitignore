@@ -9,6 +9,7 @@ venv/
 uploads/*
 !uploads/.gitkeep
 chroma_db_data/
+.chroma_cache/
 evaluation/
 lib/
 *.sql

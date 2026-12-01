@@ -1,7 +1,12 @@
+import os
+from pathlib import Path
 import pandas as pd
 import chromadb
 from chromadb.utils.embedding_functions import DefaultEmbeddingFunction
-import os
+from chromadb.utils.embedding_functions.onnx_mini_lm_l6_v2 import ONNXMiniLM_L6_V2
+
+# Store ONNX model inside project dir so Render preserves it from build to runtime
+ONNXMiniLM_L6_V2.DOWNLOAD_PATH = Path("./.chroma_cache/onnx_models/all-MiniLM-L6-v2")
 
 # 1. Initialize ChromaDB with lightweight ONNX embedding function (no PyTorch/CUDA)
 local_ef = DefaultEmbeddingFunction()

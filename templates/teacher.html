@@ -540,8 +540,11 @@
   async function loadStats() {
     try {
       const res = await fetch('/api/textbooks');
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
       const data = await res.json();
 
+      document.getElementById('statStatus').textContent = 'Active';
+      document.getElementById('statStatus').style.color = 'var(--accent2)';
       document.getElementById('statVectors').textContent = data.total_vectors.toLocaleString();
       document.getElementById('statTextbooks').textContent = data.textbooks.length;
 
@@ -632,10 +635,41 @@
       }
 
       clearInterval(interval);
-      progressFill.style.width = '100%';
-      progressLabel.textContent = 'Complete!';
 
-      if (res.ok && data.status === 'success') {
+      if (res.ok && data.status === 'processing' && data.job_id) {
+        // Poll background embedding progress until finished
+        const total = data.total_chunks || 1;
+        while (true) {
+          await new Promise(r => setTimeout(r, 1500));
+          const statusRes = await fetch(`/api/upload_status/${encodeURIComponent(data.job_id)}`);
+          if (!statusRes.ok) throw new Error(`Status check failed (HTTP ${statusRes.status})`);
+          const job = await statusRes.json();
+          const done = job.chunks_added || 0;
+          const pct = Math.min(Math.round((done / total) * 100), 100);
+          progressFill.style.width = pct + '%';
+          progressLabel.textContent = `Embedding chunks (${done} / ${total})...`;
+
+          if (job.status === 'success') {
+            progressFill.style.width = '100%';
+            progressLabel.textContent = 'Complete!';
+            resultEl.className = 'upload-result success';
+            resultEl.innerHTML = `
+              ✦ ${escHtml(job.message)}<br>
+              <span style="font-family:'DM Mono',monospace;font-size:11px;opacity:0.8">
+                ${job.chunks_added} chunks added · ${job.total_vectors} total vectors
+              </span>
+            `;
+            loadStats();
+            break;
+          } else if (job.status === 'error') {
+            resultEl.className = 'upload-result error';
+            resultEl.textContent = job.message || 'Background embedding failed.';
+            break;
+          }
+        }
+      } else if (res.ok && data.status === 'success') {
+        progressFill.style.width = '100%';
+        progressLabel.textContent = 'Complete!';
         resultEl.className = 'upload-result success';
         resultEl.innerHTML = `
           ✦ ${escHtml(data.message)}<br>

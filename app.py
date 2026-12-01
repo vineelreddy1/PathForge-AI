@@ -1,13 +1,17 @@
 import os
 import re
+import gc
 import json
 import time
 import uuid
+import threading
+from pathlib import Path
 from flask import Flask, render_template, request, jsonify
 import mysql.connector
 import networkx as nx
 import chromadb
 from chromadb.utils.embedding_functions import DefaultEmbeddingFunction
+from chromadb.utils.embedding_functions.onnx_mini_lm_l6_v2 import ONNXMiniLM_L6_V2
 from dotenv import load_dotenv
 from google import genai as google_genai
 from google.genai import types
@@ -33,6 +37,7 @@ print(f"Graph Loaded: {len(G.nodes)} nodes, {len(G.edges)} edges.")
 
 # Load ChromaDB with lightweight ONNX embedding function (no PyTorch/CUDA RAM overhead)
 print("Loading local ONNX embedding model for ChromaDB...")
+ONNXMiniLM_L6_V2.DOWNLOAD_PATH = Path("./.chroma_cache/onnx_models/all-MiniLM-L6-v2")
 local_ef = DefaultEmbeddingFunction()
 chroma_client = chromadb.PersistentClient(path="./chroma_db_data")
 collection = chroma_client.get_or_create_collection(
@@ -853,6 +858,49 @@ def module_actions():
     })
 
 
+UPLOAD_JOBS = {}
+UPLOAD_JOBS_LOCK = threading.Lock()
+
+
+def _embed_chunks_batched(documents, metadatas, ids, job_id=None):
+    """Embed textbook chunks in small low-memory batches for Render Free Tier."""
+    batch_size = 16
+    added = 0
+    for start in range(0, len(documents), batch_size):
+        end = start + batch_size
+        collection.add(
+            documents=documents[start:end],
+            metadatas=metadatas[start:end],
+            ids=ids[start:end],
+        )
+        added = min(end, len(documents))
+        if job_id:
+            with UPLOAD_JOBS_LOCK:
+                if job_id in UPLOAD_JOBS:
+                    UPLOAD_JOBS[job_id]["chunks_added"] = added
+        gc.collect()
+    return added
+
+
+def _run_upload_job(job_id, filename, documents, metadatas, ids):
+    """Background worker for embedding multi-page textbooks without hitting proxy timeouts."""
+    try:
+        added = _embed_chunks_batched(documents, metadatas, ids, job_id=job_id)
+        with UPLOAD_JOBS_LOCK:
+            UPLOAD_JOBS[job_id].update({
+                "status": "success",
+                "message": f"Textbook '{filename}' processed successfully.",
+                "chunks_added": added,
+                "total_vectors": collection.count(),
+            })
+    except Exception as e:
+        with UPLOAD_JOBS_LOCK:
+            UPLOAD_JOBS[job_id].update({
+                "status": "error",
+                "message": f"Embedding/VectorDB error: {str(e)}",
+            })
+
+
 # ── API 4: Upload Textbook PDF (RAG Knowledge Base) ────────────────────────
 @app.route('/api/upload_textbook', methods=['POST'])
 def upload_textbook():
@@ -881,7 +929,7 @@ def upload_textbook():
     if not full_text.strip():
         return jsonify({"status": "error", "message": "PDF appears to be empty or image-only (no extractable text)."}), 400
 
-    chunks = chunk_text(full_text, chunk_size=500, overlap=50)
+    chunks = chunk_text(full_text, chunk_size=800, overlap=80)
     batch_uid = uuid.uuid4().hex[:8]
 
     documents, metadatas, ids = [], [], []
@@ -898,32 +946,64 @@ def upload_textbook():
     if not documents:
         return jsonify({"status": "error", "message": "No non-empty text chunks extracted from PDF."}), 400
 
-    try:
-        batch_size = 100
-        for start in range(0, len(documents), batch_size):
-            end = start + batch_size
-            collection.add(
-                documents=documents[start:end],
-                metadatas=metadatas[start:end],
-                ids=ids[start:end],
-            )
-    except Exception as e:
-        return jsonify({"status": "error", "message": f"Embedding/VectorDB error: {str(e)}"}), 500
+    # Small PDFs finish synchronously; larger textbooks run asynchronously to avoid Render 100s 502 timeouts
+    if len(documents) <= 32:
+        try:
+            added = _embed_chunks_batched(documents, metadatas, ids)
+        except Exception as e:
+            return jsonify({"status": "error", "message": f"Embedding/VectorDB error: {str(e)}"}), 500
+        return jsonify({
+            "status": "success",
+            "message": f"Textbook '{filename}' processed successfully.",
+            "chunks_added": added,
+            "total_vectors": collection.count()
+        })
+
+    job_id = uuid.uuid4().hex[:12]
+    with UPLOAD_JOBS_LOCK:
+        UPLOAD_JOBS[job_id] = {
+            "status": "processing",
+            "message": f"Embedding '{filename}' in background...",
+            "chunks_added": 0,
+            "total_chunks": len(documents),
+            "total_vectors": collection.count(),
+        }
+
+    thread = threading.Thread(
+        target=_run_upload_job,
+        args=(job_id, filename, documents, metadatas, ids),
+        daemon=True,
+    )
+    thread.start()
 
     return jsonify({
-        "status": "success",
-        "message": f"Textbook '{filename}' processed successfully.",
-        "chunks_added": len(documents),
-        "total_vectors": collection.count()
+        "status": "processing",
+        "job_id": job_id,
+        "total_chunks": len(documents),
+        "message": f"Uploading '{filename}' ({len(documents)} chunks)...",
     })
+
+
+@app.route('/api/upload_status/<job_id>', methods=['GET'])
+def upload_status(job_id):
+    with UPLOAD_JOBS_LOCK:
+        job = UPLOAD_JOBS.get(job_id)
+        if not job:
+            return jsonify({"status": "error", "message": "Upload job not found."}), 404
+        return jsonify(dict(job))
 
 
 # ── API 5: Textbooks list ─────────────────────────────────────────────────
 @app.route('/api/textbooks', methods=['GET'])
 def list_textbooks():
     uploads_dir = app.config['UPLOAD_FOLDER']
-    files = [f for f in os.listdir(uploads_dir) if f.endswith('.pdf')]
-    return jsonify({"textbooks": files, "total_vectors": collection.count()})
+    os.makedirs(uploads_dir, exist_ok=True)
+    files = [f for f in os.listdir(uploads_dir) if f.lower().endswith('.pdf')]
+    try:
+        vec_count = collection.count()
+    except Exception:
+        vec_count = 0
+    return jsonify({"textbooks": files, "total_vectors": vec_count})
 
 
 # ── API 6: Graph nodes ────────────────────────────────────────────────────
